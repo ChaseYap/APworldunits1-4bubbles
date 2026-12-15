@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AP World study web</title>
+<meta name="claude:search" content="An interactive study web for AP World History: Modern Units 1 to 4, about 1200 to 1750. Bubbles for the course, its two periods, four units and 26 topics are joined by threads; tapping a unit spreads its topics into a ring, and tapping a topic opens a study card with key terms, an exam tip and links to related topics. Spring physics, draggable bubbles, search and a reviewed checklist. Works like a mind map, concept map or knowledge graph for exam review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
+<style>
+/* Design Read: interactive topic web for AP World History students. Scholarly, cartographic, alive. Palette: Cobalt on sand. Type: Newsreader + Hanken Grotesk. Dials: V6 / M8 / D5 / C6. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e6dbc7,#0b1433);--panel:light-dark(#efe7d7,#111c45);--node:light-dark(#efe7d8,#14214f);
+--ink:light-dark(#062b8a,#ebe2cf);--muted:light-dark(#34539f,#aab5d8);--on:light-dark(#efe7d8,#0b1433);
+--line:light-dark(rgb(6 43 138/.15),rgb(235 226 207/.14));--line2:light-dark(rgb(6 43 138/.3),rgb(235 226 207/.28));--hl:light-dark(rgb(6 43 138/.12),rgb(235 226 207/.16));
+--ease-out:cubic-bezier(.22,1,.36,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--d1:100ms;--d2:180ms;--d3:280ms;--d4:450ms;
+--fd:"Newsreader",Georgia,"Times New Roman",serif;--ft:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+--rt:44px;--ru:56px;--rh:50px;--pw:420px;
+--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ft);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:500}
+svg{display:block}
+[hidden]{display:none!important}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px;box-shadow:inset 0 -2px 0 var(--ink)}
+::selection{background:var(--ink);color:var(--on)}
+input{caret-color:var(--ink)}
+p,li,dd{text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{position:fixed;inset:0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.world{position:absolute;inset:0;contain:layout style}
+.nd{position:absolute;left:0;top:0;display:grid;place-content:center;justify-items:center;gap:3px;width:calc(var(--r)*2);height:calc(var(--r)*2);padding:8px;border-radius:50%;border:1.5px solid var(--ink);background:var(--node);color:var(--ink);text-align:center;line-height:1.12;opacity:0;transform:translate3d(-600px,-600px,0);will-change:transform,opacity;touch-action:none;transition:background-color var(--d2),color var(--d2),box-shadow var(--d2)}
+.nd.off{visibility:hidden;pointer-events:none}
+.nd-topic{--r:var(--rt)}.nd-unit{--r:var(--ru)}.nd-hub{--r:var(--rh);background:var(--ink);color:var(--on);border-color:var(--ink)}
+.nd-n{font:500 var(--fn)/1 var(--fd);letter-spacing:-.02em}
+.nd-l{font-size:var(--fl);font-weight:600;letter-spacing:-.005em;text-wrap:balance;transition:opacity var(--d2)}
+.nd-m{font-size:13px;color:var(--muted);transition:opacity var(--d2)}
+.nd-t{font:500 var(--fh)/1.02 var(--fd);letter-spacing:-.02em}
+.nd-unit .nd-n{font-size:var(--fu)}.nd-unit .nd-l{font-size:var(--fut)}
+.nd-unit::before{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(var(--ink) calc(var(--p,0)*1%),var(--line) 0);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 calc(100% - 2.5px));pointer-events:none}
+.nd-unit.focus,.nd-topic.sel{background:var(--ink);color:var(--on)}
+.nd-unit.focus .nd-m{color:inherit}
+.nd-hub{display:grid}.nd-hub>span{grid-area:1/1;display:grid;justify-items:center;gap:4px;transition:opacity var(--d2)}
+.nd-hub .nd-m{color:inherit;opacity:.85}.nd-hub .rl{opacity:0}.nd-hub.ctx .ov{opacity:0}.nd-hub.ctx .rl{opacity:1}
+.nd-per{width:auto;height:auto;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);gap:0;cursor:default;pointer-events:none}
+.nd-per .nd-l{font-size:13px;font-weight:700}
+.nd-per>*{transition:opacity var(--d2)}.nd-per.ctx>*{opacity:0}
+.nd.ctx .nd-l,.nd.ctx .nd-m,.nd.sat .nd-l,.nd.sat .ck{display:none}
+.nd-per.ctx{background:var(--ink);border-color:var(--ink)}
+.ck{position:absolute;top:0;right:0;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--on);display:none;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.ck svg{width:14px;height:14px;stroke-width:3}
+.done .ck{display:grid}.sel .ck{background:var(--on);color:var(--ink)}
+.nd.hit{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--ink)}
+.nd-topic::after,.nd-unit::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--ink);opacity:0;pointer-events:none}
+.nd.pop::after{animation:ripple .65s var(--ease-out)}
+@keyframes ripple{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(1.55)}}
+@media (hover:hover) and (pointer:fine){.nd-topic:hover,.nd-unit:hover{box-shadow:0 0 0 4px var(--hl)}.nd-hub:hover{box-shadow:0 0 0 4px var(--hl)}}
+.app.dragging,.app.dragging .nd{cursor:grabbing}
+.app[data-tier=s]{--fn:19px;--fl:13px;--fu:34px;--fut:13px;--fh:19px}
+.app[data-tier=m]{--fn:20px;--fl:13px;--fu:38px;--fut:13px;--fh:20px}
+.app[data-tier=l]{--fn:22px;--fl:14px;--fu:42px;--fut:14px;--fh:22px}
+.app[data-tier=x]{--fn:24px;--fl:15px;--fu:48px;--fut:15px;--fh:24px}
+.app[data-tier=s] .nd-unit .nd-m{display:none}
+</style>
+
+<style>
+.hdr{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:calc(var(--st) + 14px) calc(var(--sr) + 16px) 8px calc(var(--sl) + 16px);pointer-events:none}
+.hdr>*{pointer-events:auto}
+.brand h1{font:500 clamp(22px,2.3vw,28px)/1.05 var(--fd);letter-spacing:-.02em}
+.brand p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.brand h1,.brand p,.srch{animation:rise 360ms var(--ease-out) backwards}
+.brand p{animation-delay:60ms}.srch{animation-delay:120ms}
+.srch{position:relative;flex:1 1 260px;max-width:380px}
+.srch .si{position:absolute;left:13px;top:12px;width:20px;height:20px;color:var(--muted);pointer-events:none}
+.srch input{width:100%;height:44px;padding:0 44px 0 42px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font:16px var(--ft);outline:0;-webkit-appearance:none;appearance:none;transition:border-color var(--d2),box-shadow var(--d2)}
+.srch input::placeholder{color:var(--muted);opacity:1}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch input:focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--hl)}
+.clr{position:absolute;right:0;top:0;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:var(--muted)}
+.clr svg{width:18px;height:18px}
+.res{position:absolute;left:0;right:0;top:50px;margin:0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:0 1px 2px rgb(0 0 0/.06),0 12px 32px rgb(0 0 0/.14);max-height:min(60vh,430px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;transform-origin:top center;animation:drop var(--d2) var(--ease-out)}
+@keyframes drop{from{opacity:0;transform:translate3d(0,-4px,0) scale(.98)}}
+.res button{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:0 10px;width:100%;min-height:48px;padding:8px 10px;border-radius:10px;text-align:left;align-items:center}
+.res button.act{background-color:var(--hl)}
+.rn{font:500 18px var(--fd);grid-row:span 2}.rt{font-weight:600;line-height:1.25}.ru{font-size:13px;color:var(--muted)}
+.res .none,.res .more{padding:10px 12px;color:var(--muted);font-size:15px}
+.dock{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px calc(var(--sr) + 16px) calc(var(--sb) + 12px) calc(var(--sl) + 16px);pointer-events:none;transition:opacity var(--d2)}
+.dock>*{pointer-events:auto}
+.dock p{margin:0;min-width:0;font-size:14px;color:var(--muted)}
+.prog{margin-left:auto;flex-shrink:0;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--panel);font-weight:600;transition:transform var(--d1) var(--ease-out),background-color var(--d2)}
+.ab svg{width:18px;height:18px}
+.ab:active,.cta:active,.ib:active{transform:scale(.96)}
+.app.pan .dock{opacity:0;pointer-events:none}
+.app.pan .dock>*{pointer-events:none}
+.msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;margin:0;text-align:center;font-size:17px}
+</style>
+
+<style>
+.panel{position:absolute;z-index:5;top:0;right:0;bottom:0;width:var(--pw);display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--line2);transform:translate3d(100%,0,0);visibility:hidden;transition:transform 240ms var(--ease-out),visibility 0s linear 240ms;touch-action:pan-y;-webkit-user-select:text;user-select:text}
+.panel.open{transform:none;visibility:visible;transition:transform 420ms var(--ease-drawer),visibility 0s}
+.grab{display:none}
+.ph{flex:none;display:flex;align-items:center;gap:2px;padding:10px 12px 8px;border-bottom:1px solid var(--line)}
+.pt{padding:0 6px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp{flex:1}
+.ib{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;transition:transform var(--d1) var(--ease-out),background-color var(--d1)}
+.ib svg{width:20px;height:20px}
+@media (hover:hover){.ib:hover:not(:disabled){background:var(--hl)}.ab:hover{background:var(--hl)}}
+.pb{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:22px 26px calc(var(--sb) + 48px);scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.res{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.pb.lenis-smooth{scroll-behavior:auto!important}
+.tb{flex:none;display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 12px 0 6px;border-radius:10px;font-size:15px;font-weight:600;transition:transform var(--d1) var(--ease-out),background-color var(--d1)}
+.tb svg{width:20px;height:20px}
+.tb:active{transform:scale(.97)}
+@media (hover:hover){.tb:hover{background:var(--hl)}}
+.pc>*{animation:rise 260ms var(--ease-out) backwards;animation-delay:calc(min(var(--i,0),6) * 28ms)}
+.pc.still>*{animation:none}
+@keyframes rise{from{opacity:0;transform:translate3d(0,6px,0)}}
+.pb h2{font:500 clamp(30px,3vw,40px)/1.04 var(--fd);letter-spacing:-.025em;margin:0 0 12px;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0 0 18px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink);font-weight:600}
+.lead{font-size:18px;line-height:1.5}
+.pb p{margin:0 0 12px;max-width:65ch}
+.pb h3{font:600 17px/1.3 var(--ft);margin:28px 0 8px}
+.pb section h3{margin-top:24px}
+.pb ul{margin:0;padding-left:1.15em}.pb li{margin:7px 0}.pb li::marker{color:var(--muted)}
+.themes{margin:-8px 0 16px;font-size:14px;color:var(--muted)}
+.themes b{font-weight:600;color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin:6px 0 4px;padding:0 20px;border-radius:10px;background:var(--ink);color:var(--on);font-weight:600;transition:transform var(--d1) var(--ease-out),background-color var(--d2),color var(--d2),box-shadow var(--d2)}
+.cta svg{width:18px;height:18px}
+.cta[aria-pressed=true]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 22px;margin:4px 0 0}
+.terms div{padding-top:8px;border-top:1px solid var(--line)}
+.terms dt{font-weight:600}.terms dd{margin:2px 0 0;font-size:15px;color:var(--muted)}
+.tip{margin-top:28px;padding:18px 20px;border-radius:16px;background:var(--ink);color:var(--on)}
+.tip h3{margin:0 0 6px;color:inherit}.tip p{margin:0}
+.tip mark{background:rgb(255 255 255/.18);box-shadow:inset 0 -2px 0 currentColor}
+.con h3{margin-top:28px}
+.rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rel button{display:inline-flex;align-items:baseline;gap:8px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line2);text-align:left;line-height:1.3;transition:transform var(--d1) var(--ease-out),background-color var(--d1)}
+.rel button:active,.tl button:active{transform:scale(.98)}
+.rel b{font:500 17px var(--fd)}.rel span{font-size:14px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{margin:0}
+.tl button{display:grid;grid-template-columns:2.6em minmax(0,1fr) 22px;align-items:center;gap:10px;width:100%;min-height:50px;padding:8px 6px;border-top:1px solid var(--line);text-align:left;border-radius:8px;transition:transform var(--d1) var(--ease-out),background-color var(--d1)}
+.tl .n{font:500 19px var(--fd)}.tl .t{font-weight:600;line-height:1.3}.tl svg{width:20px;height:20px;color:var(--muted)}
+.tl .dn svg{color:var(--ink);stroke-width:2.6}
+.dates{list-style:none;margin:0;padding:0}
+.dates li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:12px;margin:0;padding:7px 0;border-top:1px solid var(--line)}
+.dates b{font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:859px){
+.panel{top:calc(var(--st) + 10px);left:0;width:auto;border-left:0;border-radius:18px 18px 0 0;box-shadow:0 -1px 0 var(--line2),0 -16px 40px rgb(0 0 0/.16);transform:translate3d(0,100%,0);transition:transform 260ms var(--ease-out),visibility 0s linear 260ms}
+.panel.open{transition:transform 440ms var(--ease-drawer),visibility 0s}
+.grab{display:grid;place-items:center;height:20px;flex:none;touch-action:none;cursor:grab}
+.grab::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--line2)}
+.ph{padding-top:0;touch-action:none}
+.pb{padding:18px 20px calc(var(--sb) + 40px)}
+}
+</style>
+
+<style>
+/* pointer-only polish: cursor, light under the pointer, underlines, magnetic primary button */
+.cur{display:none}
+@media (hover:hover) and (pointer:fine){
+html.cc .app,html.cc .app *{cursor:none}
+html.cc .app input{cursor:text}
+.cur{display:block;position:fixed;inset:0 auto auto 0;z-index:30;pointer-events:none;opacity:0;transition:opacity 180ms var(--ease-out)}
+html.cc .cur{opacity:1}html.cc .cur.hide{opacity:0}
+.cd,.cr,.cl{position:absolute;left:0;top:0;will-change:transform}
+.cd{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 1.5px var(--bg)}
+.cr{width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1.5px solid var(--ink);box-shadow:0 0 0 1px var(--bg),inset 0 0 0 1px var(--bg)}
+.cl{padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--on);font:600 13px/1.25 var(--ft);white-space:nowrap;opacity:0;transition:opacity 160ms var(--ease-out)}
+.cl.on{opacity:1}
+.cr{transition:opacity 180ms ease}.cr.soft{opacity:.5}
+.tb span{position:relative}
+.tb span::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform 220ms var(--ease-out)}
+.tb:hover span::after{transform:scaleX(1);transform-origin:left}
+.tl button,.rel button,.res button{background-image:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),var(--hl),transparent 72%);background-repeat:no-repeat;background-size:0 0}
+.tl button:hover,.rel button:hover,.res button:hover{background-size:100% 100%}
+.cta{transition:transform var(--d1) var(--ease-out),translate 280ms var(--ease-out),background-color var(--d2),color var(--d2),box-shadow var(--d2)}
+}
+</style>
+<div class="app" id="app">
+<canvas id="cv" aria-hidden="true"></canvas>
+<div class="world" id="world" role="group" aria-label="Topic web: the course, two periods, four units and their topics"></div>
+<header class="hdr" id="hdr">
+<div class="brand"><h1>AP World History</h1><p>Study web, c. 1200 to 1750</p></div>
+<div class="srch" role="search">
+<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+<input id="q" type="search" placeholder="Search topics: silver, devshirme…" autocomplete="off" spellcheck="false" aria-label="Search all topics" role="combobox" aria-controls="res" aria-expanded="false" aria-autocomplete="list">
+<button class="clr" id="clr" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<ul class="res" id="res" role="listbox" aria-label="Matching topics" hidden></ul>
+</div>
+</header>
+<div class="dock" id="dock"><p id="hint">Tap a unit to spread its topics. Drag any bubble.</p><button class="ab" id="about" type="button" hidden>About this unit</button><span class="prog" id="prog">0 of 26 reviewed</span></div>
+<aside class="panel" id="panel" aria-label="Study notes" aria-hidden="true">
+<div class="grab" id="grab" aria-hidden="true"></div>
+<div class="ph" id="ph"></div>
+<div class="pb" id="pb"><div class="pc" id="pc"></div></div>
+</aside>
+<div class="cur" id="cur" aria-hidden="true"><i class="cr"></i><i class="cd"></i><span class="cl"></span></div>
+<noscript><p class="msg">This study web needs JavaScript to draw. Turn it on and reload the page.</p></noscript>
+</div>
+
+<script>
+{
+const TH={GOV:"Governance",ECN:"Economic systems",SIO:"Social interactions and organization",CDI:"Cultural developments and interactions",TEC:"Technology and innovation",ENV:"Humans and the environment"};
+const U=[];
+U.push({n:1,t:"The Global Tapestry",y:"c. 1200 to 1450",w:"8 to 10%",
+idea:"Between 1200 and 1450, states across Afro-Eurasia and the Americas grew larger and better organized. Rulers built on older traditions, and religion was their main tool for winning loyalty and holding diverse societies together.",
+why:"Unit 1 is the baseline for the whole course. Later questions about change over time assume you know what the world looked like before 1450: Song China was the richest and most advanced society, the Islamic world led in learning, and Europe was divided. Most questions ask how states gained and kept power, and how belief systems shaped society.",
+dates:[
+["960-1279","Song dynasty rules China; capital moves to Hangzhou after 1127"],
+["1206","Delhi Sultanate founded in northern India"],
+["1215","Magna Carta limits the English king"],
+["1250","Mamluks take power in Egypt"],
+["1258","Mongols sack Baghdad, ending the Abbasid Caliphate"],
+["1270","Solomonic dynasty begins in Ethiopia"],
+["c. 1325","Mexica found Tenochtitlan"],
+["1336","Vijayanagara Empire founded in southern India"],
+["1337-1453","Hundred Years' War between England and France"],
+["1347-1352","Black Death sweeps Europe"],
+["1368","Ming dynasty replaces Mongol rule in China"],
+["1438","Pachacuti begins Inca expansion"]],
+angles:[
+"<b>Legitimacy:</b> explain how one state used religion to justify its rule (Song Confucianism, Ethiopia's Solomonic claim, the Inca sun god, the Delhi Sultanate's Islam).",
+"<b>Comparison:</b> compare state-building in two regions, such as centralized Song China vs. decentralized feudal Europe, or the Aztec tribute empire vs. the centralized Inca.",
+"<b>Causation:</b> explain the effects of Song innovations (Champa rice, the Grand Canal, paper money) on China's economy.",
+"<b>Belief systems:</b> explain how Islam, Buddhism or Christianity shaped a society, or how Islam spread (conquest, merchants, Sufis).",
+"<b>Sources to practice with:</b> a Neo-Confucian guide for women, civil service exam documents, Ibn Battuta on Mali or India, images of Angkor Wat or Great Zimbabwe."],
+topics:[
+{id:"1.1",t:"Developments in East Asia",s:"East Asia",th:["GOV","CDI","ECN","TEC"],
+sum:"Around 1200, Song China (960-1279) was probably the world's richest, most urban and most technologically advanced society. The Song kept power with a Confucian bureaucracy chosen by exam, its economy became highly commercial, and Chinese culture spread across East Asia.",
+sec:[
+["How the Song governed",[
+"<b>Imperial bureaucracy:</b> scholar-officials ran the empire. They were chosen through the <b>civil service examination</b>, which tested knowledge of the Confucian classics.",
+"The Song expanded the exams, so in theory talent mattered more than birth. In practice wealthy families had the advantage, because they could pay tutors and spare sons from work to study for years.",
+"<b>Confucianism</b> justified the system: the emperor ruled with the <b>Mandate of Heaven</b> and had to rule well, and his subjects owed him loyalty and obedience.",
+"The Song trusted civil officials more than generals. The government was strong but the army was weak, so the Song paid tribute to northern rivals (the Khitan Liao and the Jurchen Jin). The Jurchen took northern China in 1127, and the Mongols conquered the rest in 1279."]],
+["Neo-Confucianism and society",[
+"<b>Neo-Confucianism</b> combined Confucian ethics with ideas borrowed from Buddhism and Daoism. Its key thinker was <b>Zhu Xi</b> (1130-1200), and it became the official philosophy behind the exams.",
+"It stressed <b>filial piety</b> (duty to parents and ancestors), hierarchy, and proper behavior in five relationships: ruler-subject, father-son, husband-wife, older-younger brother, and friend-friend.",
+"It strengthened patriarchy. Women owed obedience to fathers, husbands and sons, and <b>foot binding</b> spread among elite families. Bound feet were a status symbol that limited women's movement and work.",
+"Buddhism stayed popular, but Confucian scholars attacked it as foreign and criticized monasteries for avoiding taxes."]],
+["Economic boom",[
+"<b>Champa rice</b>, from Champa in Vietnam, ripened fast and resisted drought. Some regions could grow two crops a year, and the extra food let China's population grow to about 100 million by the 1100s.",
+"The <b>Grand Canal</b> was expanded and maintained. It carried rice from the productive south (the Yangzi region) to the north cheaply and tied the empire's economy together.",
+"Trade became central to the economy. The Song issued <b>paper money</b> (from the 1020s) and used <b>flying cash</b> (credit vouchers). Markets boomed, and Kaifeng and Hangzhou became some of the largest cities on earth.",
+"Industry grew too. Iron and steel output rose sharply, with furnaces fired by coal. <b>Porcelain</b> and <b>silk textiles</b> were made in large quantities for export, and printing, gunpowder weapons and the magnetic compass spread.",
+"The economy still depended mainly on free peasant farmers and artisans."]],
+["China's influence on its neighbors",[
+"<b>Korea (Goryeo, 918-1392):</b> adopted a Chinese-style bureaucracy and civil service exams, Confucian ideals and Buddhism, and sent tribute to China.",
+"<b>Japan:</b> borrowed Chinese writing, Buddhism (including Zen), Confucian ideas and city planning; the Heian capital, Kyoto, was modeled on a Chinese capital. But real power belonged to military governments under <b>shoguns</b> (the Kamakura shogunate from 1185), and Japan never built its government around civil service exams.",
+"<b>Vietnam (Đại Việt):</b> used Chinese-style exams and Confucian government while fiercely resisting Chinese rule.",
+"China saw itself as the “Middle Kingdom” at the center of the world. Neighbors that sent gifts to the emperor in the <b>tributary system</b> received trade rights and recognition in return."]],
+["Buddhism's branches",[
+"<b>Theravada</b> (“way of the elders”) focuses on monks and individual enlightenment. It dominated Sri Lanka and mainland Southeast Asia.",
+"<b>Mahayana</b> (“great vehicle”) teaches that bodhisattvas help others reach enlightenment. It dominated China, Korea, Japan and Vietnam, and includes <b>Chan/Zen</b> (meditation) and Pure Land.",
+"<b>Tibetan (Vajrayana) Buddhism</b> uses tantric rituals and is led by lamas. The Mongols and later the Qing supported it."]]],
+terms:[
+["Civil service examination","Test on the Confucian classics used to choose government officials by merit."],
+["Scholar-gentry","Educated, landowning elite who passed the exams and staffed the bureaucracy."],
+["Mandate of Heaven","Belief that Heaven gives a dynasty the right to rule and takes it away if the ruler governs badly."],
+["Neo-Confucianism","Song-era Confucianism that borrowed Buddhist and Daoist ideas; stressed hierarchy and filial piety."],
+["Filial piety","Respect and duty owed to parents and ancestors; the foundation of Confucian family order."],
+["Foot binding","Binding elite girls' feet to keep them small; a status symbol that limited women's mobility."],
+["Champa rice","Fast-ripening, drought-resistant rice from Vietnam that allowed two harvests a year."],
+["Grand Canal","Waterway linking the Yangzi and Yellow rivers; carried southern grain north."],
+["Flying cash","Chinese credit vouchers: deposit money in one place, collect it in another."],
+["Tributary system","Neighbors sent tribute to China and received trade access and recognition."],
+["Goryeo","Korean dynasty (918-1392) that adopted Chinese-style government and Buddhism."],
+["Shogun","Military ruler of Japan who held real power while the emperor was a figurehead."]],
+tip:"For “how did the Song keep power,” pair the exam bureaucracy (Governance) with Neo-Confucianism (Cultural developments). That's the classic answer. For the economy, write it as a chain: Champa rice → food surplus → population growth → bigger cities → more trade and industry.",
+con:"Song paper money and credit return in 2.1. The Mongols conquer the Song in 2.2. Compare the exam system with the Ottoman devshirme (3.2), another way to recruit loyal officials. Qing China keeps the exams in Unit 3."},
+
+{id:"1.2",t:"Developments in Dar al-Islam",s:"Dar al-Islam",th:["CDI","GOV","TEC"],
+sum:"Dar al-Islam (“the house of Islam”) means the lands under Muslim rule. By 1200 the Abbasid Caliphate had little real power, and Turkic military dynasties held control. Even so, Islam kept spreading, and Muslim scholars led the world in science and learning.",
+sec:[
+["Beliefs that shaped society",[
+"Islam teaches strict monotheism, with Muhammad as the final prophet and the <b>Quran</b> as God's word. The <b>Five Pillars</b> are the declaration of faith, prayer five times a day, charity (zakat), fasting during Ramadan, and the <b>hajj</b> (pilgrimage) to Mecca.",
+"<b>Sharia</b> (Islamic law) covered daily life: contracts, trade, marriage and inheritance. It gave women rights to property and inheritance, though society stayed patriarchal.",
+"Jews and Christians were “People of the Book.” As <b>dhimmi</b> (protected peoples) they could practice their faith but paid a special tax, the <b>jizya</b>.",
+"Muslims had split early over who should succeed Muhammad: <b>Sunnis</b> (the majority) and <b>Shi'a</b> (followers of his son-in-law Ali and Ali's descendants). The split turns political again in Unit 3.",
+"Shared law, a shared religious language (Arabic) and the hajj tied together a huge, diverse region. A Muslim traveler could feel at home from Spain to India."]],
+["Abbasid decline and the Turkic takeover",[
+"The <b>Abbasid Caliphate</b> (750-1258) had broken into regional states long before 1258. The caliph in Baghdad became mostly a religious figurehead.",
+"<b>Seljuk Turks:</b> Turkic nomads who converted to Islam and took Baghdad in 1055. They ruled as <b>sultans</b> (political rulers) while keeping the caliph as a symbol. Their victory over the Byzantines at Manzikert (1071) opened Anatolia to Turkish settlement.",
+"<b>Mamluk Sultanate</b> (Egypt and Syria, 1250-1517): its rulers were former slave-soldiers, mostly Turkic. They defeated the Mongols at <b>Ain Jalut (1260)</b> and stopped the Mongol advance toward Egypt.",
+"<b>Delhi Sultanate</b> (1206-1526): Turkic Muslim rulers in northern India (see 1.3).",
+"In <b>1258</b> the Mongols sacked Baghdad and killed the caliph, ending the Abbasid era.",
+"The pattern to remember: Turkic peoples became the military and political elite of the Islamic world. Arabic stayed the language of religion and scholarship, and Persian became the language of court culture."]],
+["How Islam spread",[
+"<b>Military expansion:</b> for example, Turkic conquests in Anatolia and the Delhi Sultanate in India.",
+"<b>Merchants:</b> Muslim traders carried Islam along Indian Ocean and trans-Saharan routes to the Swahili coast, West Africa and Southeast Asia. Rulers often converted first, to connect with Muslim trading networks.",
+"<b>Missionaries, especially Sufis:</b> Sufis were mystics who sought a personal experience of God through music, poetry and devotion. They were flexible about local customs, which made them very effective at winning converts."]],
+["Intellectual innovation",[
+"<b>House of Wisdom</b> (Baghdad, founded c. 800): scholars translated Greek, Persian and Indian works into Arabic and preserved Aristotle, Ptolemy and Galen. The Mongols destroyed it in 1258.",
+"<b>Mathematics:</b> algebra (from al-Khwarizmi, in the 800s); Indian numerals and the zero, which Europeans later called “Arabic numerals”; and <b>Nasir al-Din al-Tusi</b> (1201-1274), who advanced trigonometry and astronomy at the Maragha observatory.",
+"<b>Medicine:</b> Ibn Sina's (Avicenna's) <i>Canon of Medicine</i> was a standard textbook in European universities for centuries, and hospitals in Cairo, Damascus and Baghdad trained doctors.",
+"<b>Philosophy:</b> Ibn Rushd (Averroes) of Córdoba wrote commentaries on Aristotle that shaped European thinkers.",
+"<b>Al-Andalus</b> (Muslim Spain): in Córdoba and Toledo, Muslim, Jewish and Christian scholars translated Arabic works into Latin, carrying classical and Islamic knowledge into Europe.",
+"<b>Literature:</b> <i>The Thousand and One Nights</i> took shape over these centuries, and Rumi (1207-1273) wrote Sufi poetry."]]],
+terms:[
+["Dar al-Islam","Lands under Muslim rule, where Islamic law and culture dominated."],
+["Caliph vs. sultan","A caliph was the religious and political successor to Muhammad; a sultan held political and military power."],
+["Abbasid Caliphate","Islamic dynasty based in Baghdad (750-1258); its power faded before the Mongols ended it."],
+["Seljuk Turks","Turkic Muslim dynasty that took Baghdad in 1055 and ruled as sultans."],
+["Mamluks","Slave-soldiers who took power in Egypt (1250) and beat the Mongols at Ain Jalut (1260)."],
+["Sufism","Mystical form of Islam; Sufi missionaries spread the faith by adapting to local cultures."],
+["Sharia","Islamic law, based on the Quran and the example of Muhammad."],
+["Dhimmi / jizya","Protected non-Muslim subjects, and the tax they paid."],
+["House of Wisdom","Baghdad center of translation and research."],
+["Al-Andalus","Muslim-ruled Spain; a bridge for knowledge into Christian Europe."]],
+tip:"Political decline is not cultural decline. The caliphate fell apart, but Islam kept spreading and Muslim scholarship kept leading. Making that point shows nuance and can earn the complexity point on essays.",
+con:"Turkic military rule foreshadows the Ottomans (3.1). Islamic knowledge reaching Europe connects to 2.5. Sufis and merchants carry Islam along the routes in 2.3 and 2.4. The Sunni-Shi'a split returns in 3.3."},
+
+{id:"1.3",t:"Developments in South and Southeast Asia",s:"South & SE Asia",th:["CDI","GOV","ECN","SIO"],
+sum:"South and Southeast Asia were religiously diverse, with Hindus, Buddhists and Muslims, and were divided among many land-based and sea-based states. Religion sometimes caused conflict and sometimes blended, and Indian Ocean trade made sea-based states rich.",
+sec:[
+["Belief systems and society",[
+"<b>Hinduism:</b> dharma (duty), karma and reincarnation. The <b>caste system</b> organized society into birth-based groups (varna and jati). Kings presented themselves as protectors of dharma and sponsors of temples.",
+"<b>Bhakti movement:</b> Hindu devotion to a single god, such as Shiva, Vishnu or Krishna, through personal love, song and poetry. It welcomed women and lower castes and used everyday languages such as Tamil and Hindi. It had a lot in common with Sufism and later influenced Sikhism (3.3).",
+"<b>Buddhism declined in India</b>, where it began: Hinduism revived, and invaders destroyed monasteries such as Nalanda (c. 1190s). Buddhism stayed strong in Sri Lanka and Southeast Asia (Theravada).",
+"<b>Islam</b> arrived through the Delhi Sultanate's conquests and through Muslim merchants on the coasts, and Sufis won converts. Hindu-Muslim contact brought both conflict (temple destruction, the jizya tax) and blending (shared saints, Indo-Islamic architecture)."]],
+["South Asian states",[
+"<b>Delhi Sultanate</b> (1206-1526): Turkic and Afghan Muslim sultans ruled northern India over a Hindu majority, who paid the jizya. They held off Mongol invasions but never controlled the south. Razia Sultana (r. 1236-1240) was one of the few women to rule. Timur's sack of Delhi (1398) badly weakened the sultanate.",
+"<b>Vijayanagara Empire</b> (1336-1646): the dominant Hindu state in southern India, founded by the brothers Harihara and Bukka, who had served the Delhi Sultanate. It competed with the Muslim Bahmani sultanates, grew rich from cotton and spice trade, and built magnificent temples at its capital.",
+"Rajput warrior clans in the northwest resisted Muslim rule from their hill fortresses."]],
+["Southeast Asian states: sea vs. land",[
+"<b>Srivijaya</b> (Sumatra, c. 650s-1200s), <b>sea-based</b>: a Buddhist trading state that controlled the <b>Strait of Malacca</b> and taxed ships traveling between India and China. It declined after raids by the Chola of southern India (1025) and growing competition.",
+"<b>Majapahit</b> (Java, 1293-c. 1500), <b>sea-based</b>: a Hindu-Buddhist empire that dominated much of the Indonesian islands through naval power and trade. It faded as Muslim Malacca rose.",
+"<b>Khmer Empire</b> (Cambodia, 802-1431), <b>land-based</b>: its capital, Angkor, was supported by huge reservoirs and canals that fed rice farming. <b>Angkor Wat</b> was built in the 1100s as a temple to Vishnu and later became Buddhist. The empire declined after Thai forces from Ayutthaya sacked Angkor (1431); drought may also have played a part.",
+"<b>Sinhala dynasties</b> (Sri Lanka), <b>land-based</b>: Theravada Buddhist kingdoms that built large irrigation systems. Kings gained legitimacy by protecting the Buddha's Tooth Relic.",
+"<b>The pattern:</b> sea-based states got rich by controlling trade chokepoints and taxing merchants; land-based states got rich from farm surplus, irrigation and labor."]]],
+terms:[
+["Caste system","Hindu social hierarchy of birth-based groups (varna and jati) that limited marriage and jobs."],
+["Bhakti movement","Hindu devotional movement emphasizing personal love of a god; open to all castes and to women."],
+["Delhi Sultanate","Muslim sultanate ruling northern India, 1206-1526."],
+["Vijayanagara","Hindu empire of southern India, 1336-1646."],
+["Srivijaya","Sea-based Buddhist state that controlled the Strait of Malacca."],
+["Majapahit","Sea-based Hindu-Buddhist empire on Java."],
+["Khmer Empire","Land-based Hindu, then Buddhist, empire centered on Angkor."],
+["Angkor Wat","Huge Khmer temple complex, first Hindu (to Vishnu), later Buddhist."],
+["Strait of Malacca","Narrow sea passage between Sumatra and the Malay Peninsula; the key chokepoint for Indian Ocean-China trade."]],
+tip:"Learn one sea-based and one land-based state and why they differ: trade taxes vs. farm surplus. Also be ready to explain religion as both a unifier (it legitimized rulers) and a source of tension (Hindu-Muslim conflict).",
+con:"Southeast Asian ports feed the Indian Ocean network (2.3), where Malacca replaces Srivijaya as the key port. Bhakti and Sufism help produce Sikhism (3.3). The Mughals replace the Delhi Sultanate (3.1)."},
+
+{id:"1.4",t:"State Building in the Americas",s:"The Americas",th:["GOV","ECN","ENV","CDI"],
+sum:"With no contact with Afro-Eurasia, American societies built large and complex states. The Mexica (Aztecs) and Inca built empires, the Maya continued as competing city-states, and North American societies such as Cahokia and the Ancestral Puebloans built complex settlements adapted to their environments.",
+sec:[
+["Maya city-states",[
+"Classic Maya civilization peaked around 250-900 CE. Many southern lowland cities were abandoned after about 900, probably because of drought, warfare and overpopulation.",
+"In this period, <b>Postclassic Maya city-states</b> continued in the Yucatán, led by <b>Mayapán</b> (c. 1220s-1440s). They were rival city-states, never a unified empire.",
+"Maya achievements included a full writing system, a precise calendar, astronomy and the concept of zero. Kings claimed links to the gods, and warfare captured prisoners for sacrifice."]],
+["The Mexica (Aztec) Empire",[
+"The Mexica migrated into the Valley of Mexico and founded <b>Tenochtitlan</b> (c. 1325) on an island in Lake Texcoco. By 1500 it had over 200,000 people, one of the largest cities in the world.",
+"<b>Triple Alliance</b> (1428): Tenochtitlan, Texcoco and Tlacopan joined forces and conquered much of central Mexico.",
+"<b>A tribute empire:</b> conquered city-states kept their own rulers but had to send tribute such as maize, cotton cloth, cacao, feathers and gold. The Mexica did not govern them directly, and resentment ran deep; the Spanish later used it to find allies (4.4).",
+"<b>Religion:</b> the sun and war god <b>Huitzilopochtli</b> was believed to need human blood to keep the sun moving. Warfare, including ritual “flower wars,” supplied captives for sacrifice.",
+"<b>Chinampas</b> (“floating gardens”) were artificial farm plots built in the lake's shallow water. They gave several harvests a year and fed the capital.",
+"Society was strictly ranked: emperor, nobles and priests, warriors, long-distance merchants (<b>pochteca</b>), commoners and slaves. Warriors could rise in status by taking captives."]],
+["The Inca Empire",[
+"From its capital, <b>Cuzco</b>, the Inca expanded rapidly under <b>Pachacuti</b> (r. 1438-1471) and his successors. The empire stretched about 2,500 miles along the Andes.",
+"<b>Centralized rule:</b> the emperor (<b>Sapa Inca</b>) was considered a descendant of the sun god Inti. Officials, often Inca nobles, ran provinces organized in decimal units of households. Whole communities were resettled (mitmaq) to secure conquered regions.",
+"<b>Mit'a:</b> a tax paid in labor. Households owed the state labor on roads, terraces, temples, mines and in the army. In return the state stored food in warehouses for hard times.",
+"<b>Infrastructure:</b> about 25,000 miles of roads with rope suspension bridges, and relay runners (chasquis) to carry messages. <b>Quipu</b> (knotted cords) recorded census and tribute numbers.",
+"<b>Adapting to the mountains:</b> terrace farming, irrigation, and freeze-dried potatoes (chuño) for storage. Quechua spread as a common language, and ancestors, including mummified rulers, were honored. Machu Picchu was built as a royal estate around 1450."]],
+["North America",[
+"<b>Cahokia</b> (Mississippian culture, near modern St. Louis): peaked around 1050-1200 with perhaps 10,000-20,000 people. Huge earthen mounds such as Monks Mound held temples and elite homes. It ran on maize farming and trade along the Mississippi and was largely abandoned by about 1350.",
+"<b>Chaco Canyon</b> (New Mexico) and <b>Mesa Verde</b> (Colorado), built by Ancestral Puebloans: Chaco's multistory “great houses,” such as Pueblo Bonito, peaked around 900-1150 and were linked by roads. Mesa Verde's cliff dwellings date from about 1190-1300. Both depended on careful water management in a dry climate and had kivas (round ceremonial rooms). Long droughts led people to leave by about 1300.",
+"<b>The pattern:</b> adapting to the environment (mounds, irrigation, terraces, chinampas) was central to state-building, and environmental stress such as drought helped cause decline."]]],
+terms:[
+["Mayapán","Leading Postclassic Maya city in the Yucatán (c. 1220s-1440s)."],
+["Tenochtitlan","Mexica capital on Lake Texcoco; site of modern Mexico City."],
+["Triple Alliance","1428 alliance of three city-states that formed the Aztec Empire."],
+["Tribute","Goods or labor that conquered peoples had to pay to a ruling state."],
+["Chinampas","Artificial island farm plots in shallow lakes."],
+["Huitzilopochtli","Mexica sun and war god associated with human sacrifice."],
+["Sapa Inca","The Inca emperor, believed to descend from the sun god."],
+["Mit'a","Inca labor tax; later adapted by the Spanish for mining (4.4)."],
+["Quipu","Knotted cords used by the Inca to keep records."],
+["Cahokia","Largest Mississippian mound city in North America."],
+["Ancestral Puebloans","Southwestern peoples who built Chaco Canyon and Mesa Verde."]],
+tip:"Aztec vs. Inca is a classic comparison. Aztecs: loose control, tribute and indirect rule. Inca: centralized officials, a labor tax (mit'a) and roads. Both used religion to legitimize their rulers, though large-scale human sacrifice was far more central to the Aztecs.",
+con:"Spanish conquerors exploit anger at Aztec tribute and take over the mit'a for silver mining at Potosí (4.4, 4.5). Compare tribute collection with Ottoman and Mughal taxes (3.2). Disease after 1492 devastates these societies (4.3)."},
+
+{id:"1.5",t:"State Building in Africa",s:"Africa",th:["GOV","ECN","CDI","SIO"],
+sum:"African states took many forms: the stone city of Great Zimbabwe, Christian Ethiopia, the Hausa city-states, the Mali Empire and the Swahili coast. Most were connected to long-distance trade, and religion (Islam, Christianity or local traditions) shaped how rulers claimed authority.",
+sec:[
+["Great Zimbabwe (1100s to 1450)",[
+"A Shona-speaking state in southern Africa, famous for massive dry-stone walls built without mortar, including the <b>Great Enclosure</b>.",
+"Its wealth came from cattle and from controlling the <b>gold and ivory trade</b> to Swahili ports such as Sofala and Kilwa. Chinese porcelain and Persian goods found at the site show its link to the Indian Ocean network.",
+"It declined by the mid-1400s, probably from overgrazing and exhausted resources, and because trade routes shifted north."]],
+["Ethiopia",[
+"Ethiopia had been a Christian kingdom since the 300s (Aksum), with its own Orthodox church linked to the Coptic church of Egypt.",
+"Under the <b>Zagwe dynasty</b>, King <b>Lalibela</b> (r. c. 1181-1221) had eleven churches carved down into solid rock, meant as a “New Jerusalem.”",
+"The <b>Solomonic dynasty</b> (from 1270) claimed descent from King Solomon and the Queen of Sheba, a story told in the <i>Kebra Nagast</i>. That claim made its rule sacred. The dynasty strengthened central power, granted land to the church and monasteries, and both traded with and fought neighboring Muslim states.",
+"Ethiopia is a strong example of religion legitimizing rulers, parallel to Song Confucianism and divine right in Europe."]],
+["Hausa kingdoms",[
+"Walled city-states in what is now northern Nigeria, such as Kano, Katsina and Zaria.",
+"They grew rich from trans-Saharan trade, exporting cotton cloth, leather goods and enslaved people in exchange for salt, horses and North African goods.",
+"Rulers adopted Islam in the 1300s-1400s, often while ordinary people kept local religions. The cities competed with each other and never united into one empire (compare the Swahili and Maya city-states)."]],
+["Other states and common features",[
+"<b>Mali Empire</b> (c. 1235-1600s): founded by Sundiata; grew rich on gold and salt (covered in 2.4).",
+"<b>Swahili city-states</b> such as Kilwa, Mombasa and Mogadishu: African and Muslim trading ports on the east coast (covered in 2.3).",
+"<b>Kingdom of Kongo</b> (founded c. 1390s): becomes central in Unit 4, when it meets the Portuguese and the Atlantic slave trade.",
+"<b>Common features:</b> kinship and age groups organized many societies, and slavery existed in household forms. Many rulers mixed Islam with traditional spiritual roles. Many Africans lived in <b>stateless societies</b> run by village and kinship leaders, with no central government."]]],
+terms:[
+["Great Zimbabwe","Southern African state known for its stone walls; wealthy from gold trade to the coast."],
+["Great Enclosure","Largest stone structure at Great Zimbabwe, built without mortar."],
+["Lalibela","Ethiopian king who built churches carved from solid rock."],
+["Solomonic dynasty","Ethiopian dynasty (from 1270) claiming descent from King Solomon."],
+["Kebra Nagast","Ethiopian text telling the Solomon and Sheba story that legitimized the dynasty."],
+["Hausa kingdoms","Competing Muslim-ruled trading city-states in West Africa."],
+["Stateless society","Society run by kinship groups and village leaders, with no central government."],
+["Syncretism","Blending of religious traditions, such as Islam combined with local beliefs."]],
+tip:"Don't describe Africa as isolated. Almost every state here was connected to trans-Saharan or Indian Ocean trade. Great Zimbabwe's gold reaching the Swahili coast is strong evidence of Africa's role in Afro-Eurasian networks.",
+con:"The Swahili coast is in 2.3; Mali and Timbuktu are in 2.4; Songhai is in 3.1. Kongo and Ndongo face the Portuguese and the slave trade in Unit 4 (Queen Nzinga, 4.6)."},
+
+{id:"1.6",t:"Developments in Europe",s:"Europe",th:["CDI","GOV","SIO","ECN"],
+sum:"Europe in 1200-1450 was politically divided, mostly rural and dominated by the Catholic Church. Power was spread out through feudalism and manorialism, monarchies slowly gained strength, and the crises of the 1300s (famine, plague and war) shook society.",
+sec:[
+["Religion shapes European society",[
+"The <b>Roman Catholic Church</b> was Western Europe's dominant institution. It owned vast lands, collected tithes, ran the first universities (Paris, Oxford, Bologna) and gave kings their religious legitimacy.",
+"<b>Eastern Orthodox Christianity</b> dominated the Byzantine Empire and Russia. The two churches split in the <b>Great Schism of 1054</b>.",
+"The <b>Crusades</b> (1095-1291) tried to win back the Holy Land. They increased trade and contact with the Islamic world but deepened hostility; the Fourth Crusade even sacked Christian Constantinople (1204).",
+"<b>Jewish communities</b> were important in trade and finance, since the Church banned Christians from lending at interest. They faced repeated persecution, including expulsion from England (1290) and France (1306).",
+"In Iberia, Christian kingdoms fought Muslim states in the <b>Reconquista</b>, which ended with the fall of Granada (1492)."]],
+["Feudalism and manorialism",[
+"<b>Feudalism</b> (the political and military system): kings granted land (<b>fiefs</b>) to nobles (<b>vassals</b>) in exchange for loyalty and military service, and knights served lords. Lords had their own land and armies, so power was decentralized.",
+"<b>Manorialism</b> (the economic system): self-sufficient estates (<b>manors</b>) were worked by <b>serfs</b>, peasants bound to the land who owed labor and crops to the lord in exchange for protection.",
+"<b>Serfdom</b> was coerced labor but not slavery: serfs were tied to the land and could not be sold apart from it.",
+"Better farming tools and methods (the heavy plow, horse collar, three-field crop rotation, water and wind mills) increased food output, and the population grew until about 1300."]],
+["Monarchies slowly centralize",[
+"<b>England:</b> nobles forced King John to accept the <b>Magna Carta</b> (1215), which limited royal power, and <b>Parliament</b> developed from the 1260s-1290s.",
+"<b>France:</b> kings steadily took territory from nobles. The <b>Hundred Years' War</b> (1337-1453) against England ended up strengthening the French monarchy (Joan of Arc).",
+"<b>Holy Roman Empire:</b> stayed a loose patchwork of hundreds of states under an elected emperor with little real power.",
+"<b>Italian city-states</b> such as Venice, Genoa and Florence grew rich from Mediterranean trade with the Muslim world and Byzantium. Their wealth funded the <b>Renaissance</b>, which began in the 1300s."]],
+["The crisis of the 1300s",[
+"The <b>Little Ice Age</b> began, and the <b>Great Famine</b> (1315-1317) killed millions.",
+"The <b>Black Death</b> (1347-1352) arrived along trade routes and killed roughly one-third to one-half of Europe's population.",
+"<b>Effects:</b> labor became scarce, so surviving peasants demanded higher wages and more freedom, and serfdom weakened in Western Europe. Peasants rebelled (the Jacquerie in France, 1358; the English Peasants' Revolt, 1381). Faith in the Church was shaken, and Jews were scapegoated and massacred."]]],
+terms:[
+["Roman Catholic Church","Dominant religious institution in Western Europe, led by the pope."],
+["Great Schism (1054)","Split between the Roman Catholic and Eastern Orthodox churches."],
+["Crusades","Wars to take the Holy Land (1095-1291); increased contact with the Islamic world."],
+["Feudalism","Land granted in exchange for military service and loyalty; decentralized power."],
+["Manorialism","Economic system of self-sufficient estates worked by serfs."],
+["Serf","Peasant bound to the land who owed labor to a lord."],
+["Magna Carta","1215 charter limiting the English king's power."],
+["Hundred Years' War","England vs. France, 1337-1453; strengthened the French monarchy."],
+["Reconquista","Christian reconquest of Muslim Iberia, completed in 1492."],
+["Black Death","Bubonic plague pandemic; 1347-1352 in Europe."]],
+tip:"Europe was not the center of the world in Unit 1. Compared with Song China or the Islamic world, it was fragmented and less urban. Use that contrast in comparison essays.",
+con:"The Black Death comes through Mongol-era trade (2.6). The Reconquista leads into Spanish exploration (4.2). The Catholic Church faces the Protestant Reformation (3.3). Rising monarchies become absolutist states (3.2)."},
+
+{id:"1.7",t:"Comparison in the Period from c. 1200 to c. 1450",s:"Comparison",th:["GOV","CDI","ECN"],
+sum:"Topic 1.7 is about a skill more than new content: comparing how states formed and kept power from 1200 to 1450. Expect prompts that ask for similarities and differences between two regions.",
+sec:[
+["How states claimed legitimacy",[
+"<b>Song China:</b> Confucianism and the Mandate of Heaven.",
+"<b>Dar al-Islam and the Delhi Sultanate:</b> Islam and Islamic law, with sultans as protectors of the faith.",
+"<b>Ethiopia:</b> Christian Solomonic descent. <b>Europe:</b> the Catholic Church crowned and blessed kings.",
+"<b>Aztecs:</b> sacrifice to Huitzilopochtli. <b>Inca:</b> the emperor as son of the sun.",
+"<b>Khmer and Majapahit:</b> Hindu-Buddhist kingship. <b>Sinhala kings:</b> guardians of Buddhist relics."]],
+["How states governed",[
+"<b>Centralized:</b> Song China (exam bureaucracy) and the Inca (imperial officials and the mit'a).",
+"<b>Indirect or tribute-based:</b> the Aztecs, whose conquered cities kept their own rulers.",
+"<b>Decentralized:</b> European feudalism, the Holy Roman Empire and the post-Abbasid Islamic world.",
+"<b>Competing city-states:</b> the Maya, Hausa, Swahili and Italian city-states."]],
+["How states got wealth",[
+"<b>Farm surplus:</b> Song China (Champa rice), the Inca (terraces), the Aztecs (chinampas), the Khmer (reservoirs).",
+"<b>Taxing trade:</b> Srivijaya, Majapahit, the Swahili coast, Mali, Great Zimbabwe.",
+"<b>Labor systems:</b> free peasants (Song), serfs (Europe), a labor tax (Inca), tribute (Aztecs), slave-soldiers (Mamluks) and household slavery (much of Africa and the Islamic world)."]]],
+terms:[
+["Centralization","Gathering power into a central government and away from local lords."],
+["Legitimacy","The accepted right to rule, often claimed through religion."],
+["Continuity, innovation, diversity","CED wording for how states kept old traditions, tried new methods and took many forms."],
+["City-state","Independent city that rules the land around it."]],
+tip:"In a comparison essay, your thesis should name a similarity and a difference and explain why. Example: “Both the Song and the Inca centralized power, but the Song relied on an exam-chosen scholar elite while the Inca relied on a divine emperor and labor obligations, because…”",
+con:"Bring these same categories (legitimacy, administration, revenue, diversity) to Unit 3: topic 3.4 asks the same kind of comparison about the gunpowder empires."}
+]});
+U.push({n:2,t:"Networks of Exchange",y:"c. 1200 to 1450",w:"8 to 10%",
+idea:"Existing trade networks (the Silk Roads, the Indian Ocean and the trans-Saharan routes) grew in volume and reach. New technology, better business practices and strong states, especially the Mongols, made long-distance trade easier. Those networks carried religions, ideas, crops and disease along with goods.",
+why:"Unit 2 is about cause and effect: what made trade grow (technology, commercial practices, state support, knowledge of the environment) and what trade caused (wealthy trading cities, diasporic communities, the spread of religions and ideas, and the Black Death). Topic 2.7 asks you to compare the three networks.",
+dates:[
+["1206","Temujin is proclaimed Genghis Khan"],
+["c. 1235","Sundiata founds the Mali Empire"],
+["1258","Mongols sack Baghdad"],
+["1260","Mamluks defeat the Mongols at Ain Jalut"],
+["1271-1295","Marco Polo travels to Yuan China and back"],
+["1279","Kublai Khan completes the conquest of the Song"],
+["1324","Mansa Musa makes his hajj to Mecca"],
+["1325-1354","Ibn Battuta travels across the Islamic world"],
+["1346-1353","Black Death spreads across Eurasia"],
+["1368","Ming dynasty overthrows the Yuan"],
+["c. 1400","Malacca Sultanate founded"],
+["1405-1433","Zheng He's seven voyages"]],
+angles:[
+"<b>Causation:</b> explain what made trade grow: technology (compass, dhow, camel saddle), commercial practices (credit, caravanserai), state support (Mongols, Malacca) and environmental knowledge (monsoons).",
+"<b>Effects:</b> explain how trade produced new cities, diasporic communities and the spread of Islam and Buddhism.",
+"<b>The Mongols:</b> evaluate their impact, arguing both destruction and exchange.",
+"<b>Comparison:</b> compare two networks of exchange (topic 2.7).",
+"<b>Sources to practice with:</b> Ibn Battuta, Marco Polo, Margery Kempe, a Mongol paiza, the Catalan Atlas, chronicles of the Black Death."],
+topics:[
+{id:"2.1",t:"The Silk Roads",s:"Silk Roads",th:["ECN","TEC","CDI"],
+sum:"The Silk Roads were overland routes across Central Asia linking China with Persia, the Middle East and the Mediterranean. After 1200 trade grew because of better commercial practices and the security the Mongols provided. Overland transport was slow and expensive, so most goods were luxuries.",
+sec:[
+["What moved, and why luxuries",[
+"High-value, lightweight goods made long journeys profitable: silk, porcelain, spices, precious metals and gems, and horses.",
+"Most merchants covered only one stretch of the route. Goods changed hands many times in this relay, and the price rose at each stop.",
+"Demand for luxury goods rose across Afro-Eurasia. Chinese, Persian and Indian artisans produced more textiles and porcelain for export, and China's iron and steel production expanded."]],
+["Innovations that grew trade",[
+"<b>Caravanserai:</b> roadside inns about a day's travel apart that sheltered merchants, animals and goods. They also became meeting points for exchanging ideas.",
+"<b>Forms of credit:</b> <b>bills of exchange</b> (written orders to pay, like early checks), <b>banking houses</b>, and Chinese <b>paper money</b> and <b>flying cash</b> meant merchants didn't have to carry heavy coins.",
+"<b>Money economies:</b> more trade was paid for in coins and paper money, and states backed their currencies.",
+"<b>Caravan organization:</b> large caravans of Bactrian (two-humped) camels traveled together for safety."]],
+["Effects",[
+"Rich trading cities grew at key oases: <b>Kashgar</b> in western China, and <b>Samarkand</b> and Bukhara in Central Asia.",
+"Religions traveled the routes: Buddhism into China (earlier), Islam into Central Asia, and Nestorian Christianity.",
+"Technology moved west: paper, printing and gunpowder.",
+"Disease moved too: the bubonic plague spread along these routes in the 1340s (2.6).",
+"After the Mongol khanates broke apart in the mid-1300s, the routes became less safe, and sea trade gradually became the cheaper option."]]],
+terms:[
+["Silk Roads","Overland trade routes linking China, Central Asia, the Middle East and the Mediterranean."],
+["Luxury goods","High-value, low-weight items such as silk, porcelain, spices and gems."],
+["Caravanserai","Roadside inn for merchants and caravans."],
+["Bills of exchange","Written promises of payment that worked like early checks."],
+["Banking houses","Firms that held deposits, made loans and transferred funds."],
+["Kashgar / Samarkand","Wealthy oasis trading cities on the Silk Roads."],
+["Relay trade","Goods passed from merchant to merchant along stages of a route."]],
+tip:"The CED frames this as a chain: better commercial practices → more trade over a wider area → growth of rich trading cities. Name a specific practice (bills of exchange, caravanserai) and a specific city (Kashgar, Samarkand).",
+con:"Song paper money is in 1.1, and Mongol protection in 2.2. Compare with the Indian Ocean and trans-Saharan networks in 2.7. The plague's spread is in 2.6."},
+
+{id:"2.2",t:"The Mongol Empire and the Making of the Modern World",s:"Mongol Empire",th:["GOV","ECN","CDI","TEC"],
+sum:"The Mongols built the largest land empire the world had yet seen. They were brutal conquerors, but afterward they protected trade and moved people, technology and ideas across Eurasia, a period called the Pax Mongolica. Their routes also carried the Black Death.",
+sec:[
+["Rise and conquest",[
+"Temujin united the Mongol and Turkic clans and was proclaimed <b>Genghis (Chinggis) Khan</b> in 1206.",
+"<b>Military strengths:</b> mounted archers who covered huge distances quickly; an army organized in units of 10, 100, 1,000 and 10,000; promotion by merit and loyalty; terror tactics (cities that resisted were destroyed); and Chinese and Persian siege engineers.",
+"<b>Conquests:</b> northern China, Central Asia, Persia, Russia (1237-1240) and Baghdad (1258).",
+"<b>Limits:</b> the Mamluks defeated them at Ain Jalut (1260). Two invasions of Japan failed (1274, 1281), partly because of typhoons the Japanese called kamikaze (“divine wind”). The Delhi Sultanate also held them off."]],
+["The four khanates",[
+"After Genghis died (1227), the empire gradually split into four khanates, especially after 1260.",
+"<b>Yuan dynasty</b> (China, 1271-1368), ruled by Kublai Khan: the Mongols kept China's bureaucracy but kept Chinese out of top posts and favored foreigners such as Central Asian Muslims and Marco Polo. The civil service exam was halted until 1315. Rebels overthrew the Yuan and founded the Ming.",
+"<b>Ilkhanate</b> (Persia): its rulers converted to Islam (Ghazan, 1295) and used Persian administrators.",
+"<b>Golden Horde</b> (Russia): ruled indirectly. Russian princes collected tribute for the khan, and Moscow grew strong as chief tax collector before breaking free in 1480. Mongol rule cut Russia off from Western Europe.",
+"<b>Chagatai Khanate</b> (Central Asia).",
+"The Mongols usually adapted to the cultures they ruled: they tolerated religions, used local officials and often adopted local faiths. Overstretch, succession disputes, plague and revolts brought decline in the 1300s."]],
+["The Pax Mongolica and trade",[
+"The Mongols valued merchants. They protected trade routes, lowered tolls and issued <b>paiza</b>, metal passes that guaranteed safe travel.",
+"The <b>yam</b> system of relay stations, with fresh horses and supplies, carried official messages and travelers quickly.",
+"New peoples, such as Russians and Central Asian groups, were drawn into Eurasian trade.",
+"Diplomats and travelers crossed Eurasia: Marco Polo went from Venice to China, and the Nestorian monk Rabban Sauma traveled from China to Europe (1287)."]],
+["Cultural and technological transfers",[
+"The Mongols relocated artisans, engineers and scholars across their territory.",
+"Greek and Islamic medical knowledge reached China and Europe, and Arabic numerals spread to Europe.",
+"Chinese gunpowder, printing and the compass moved west, and Persian astronomy (from the Maragha observatory) reached China.",
+"The Mongols adopted the <b>Uyghur script</b> to write their own language."]],
+["Costs and long-term significance",[
+"Conquest killed huge numbers of people and destroyed cities; Baghdad never regained its old importance.",
+"Mongol-era trade routes helped spread the <b>bubonic plague</b> in the 1340s.",
+"<b>Long-term effects:</b> Moscow rose to lead Russia, Ming China reasserted Han Chinese traditions, and Eurasia was connected more closely than ever, which is why the CED calls this “the making of the modern world.”"]]],
+terms:[
+["Genghis Khan","Founder of the Mongol Empire (proclaimed 1206)."],
+["Pax Mongolica","Period of Mongol-protected trade and travel across Eurasia."],
+["Khanate","One of the four regional states the Mongol Empire split into."],
+["Yuan dynasty","Mongol dynasty ruling China, 1271-1368."],
+["Golden Horde","Mongol khanate that ruled Russia through tribute."],
+["Ilkhanate","Mongol khanate in Persia that converted to Islam."],
+["Yam","Mongol relay stations for messengers and travelers."],
+["Paiza","Mongol tablet that served as a passport for safe passage."],
+["Kublai Khan","Grandson of Genghis; founded the Yuan dynasty."]],
+tip:"The Mongols are the ultimate complexity topic: destructive conquerors and also builders of trade and exchange. Argue both sides. Don't claim the Mongols imposed their culture; they usually adopted local religions and government.",
+con:"Mongol rule leads to the Ming dynasty and Zheng He (2.3) and to Russia's rise (3.1). Their trade routes spread the Black Death (2.6). Compare the khanates with the later gunpowder empires (3.1)."},
+
+{id:"2.3",t:"Exchange in the Indian Ocean",s:"Indian Ocean",th:["ECN","TEC","ENV","CDI","GOV"],
+sum:"The Indian Ocean network was the world's largest sea-based trade system, linking East Africa, Arabia, Persia, India, Southeast Asia and China. It grew because of maritime technology, knowledge of the monsoon winds and state support. It made port cities rich, created diasporic communities and spread Islam.",
+sec:[
+["Why it grew",[
+"<b>Monsoon winds:</b> predictable seasonal winds blow from the southwest in summer and from the northeast in winter. Sailors timed voyages around them and often waited months in port for the wind to change.",
+"<b>Technology:</b> the <b>magnetic compass</b> (from China); the <b>astrolabe</b> (refined by Muslim scholars), which found latitude from the sun and stars; the triangular <b>lateen sail</b>, which could sail closer into the wind; and larger ships, the Chinese <b>junk</b> (watertight compartments, sternpost rudder) and the Arab <b>dhow</b>.",
+"Ships could carry heavy cargo cheaply, so Indian Ocean trade included bulk goods (cotton textiles, rice, timber, pepper) as well as luxuries (spices, porcelain, silk, gold, ivory). Enslaved East Africans were also traded to Arabia, Persia and India.",
+"<b>State support:</b> Chinese dynasties encouraged trade, and the rulers of Malacca and the Swahili cities made their ports safe and attractive for merchants."]],
+["Port cities and states",[
+"<b>Swahili city-states</b> (Kilwa, Mombasa, Zanzibar, Mogadishu, Sofala): Bantu-speaking Africans mixed with Arab and Persian merchants. The <b>Swahili language</b> combined Bantu grammar with Arabic words. Elites adopted Islam, and the cities exported gold (from Great Zimbabwe), ivory and enslaved people.",
+"<b>Gujarat and Calicut</b> (India): centers for cotton textiles and pepper. Gujarati merchants were among the most active traders on the ocean.",
+"<b>Malacca</b> (c. 1400-1511): controlled the Strait of Malacca. Its ruler converted to Islam, and the state provided warehouses, fair taxes and security, so it became the region's main <b>entrepôt</b> (transfer port). It was a Ming tributary and fell to the Portuguese in 1511.",
+"<b>Other hubs:</b> Hangzhou and Quanzhou in China, and Aden and Hormuz at the entrances to the Red Sea and the Persian Gulf."]],
+["Diasporic communities",[
+"Merchants settled in foreign ports, married locally and formed communities. They brought their own culture and absorbed the local one.",
+"<b>Examples:</b> Arab and Persian communities in East Africa, Chinese merchant communities in Southeast Asia, Malay communities around the ocean, and Gujarati and Jewish merchants.",
+"<b>Effects:</b> Islam spread to the Swahili coast and Southeast Asia, the Swahili language formed, and blended cultures developed in port cities."]],
+["Zheng He's voyages (1405-1433)",[
+"The Ming Yongle Emperor sent <b>Zheng He</b>, a Muslim eunuch admiral, on seven voyages. The first fleet had over 300 ships and about 27,000 men, including giant “treasure ships” far larger than any European ship of the time.",
+"<b>Purposes:</b> show off Ming power, bring states into the tributary system and promote trade. The fleets reached Southeast Asia, India, Arabia and East Africa, and a giraffe was brought back to the Ming court.",
+"<b>Why they stopped:</b> the cost, Confucian officials who looked down on merchants, and the need to spend on defending the northern frontier against the Mongols.",
+"This was state-sponsored exploration, a key contrast with Europe's later voyages (Unit 4)."]]],
+terms:[
+["Monsoon winds","Seasonal winds that reverse direction; sailors timed voyages by them."],
+["Dhow","Arab sailing ship with lateen sails."],
+["Junk","Large Chinese ship with watertight compartments and a sternpost rudder."],
+["Lateen sail","Triangular sail that lets ships sail closer into the wind."],
+["Astrolabe","Instrument for finding latitude by measuring the sun or stars."],
+["Swahili city-states","Muslim trading cities on the East African coast."],
+["Entrepôt","Port where goods are collected and reshipped."],
+["Malacca","Sultanate controlling the Strait of Malacca; key entrepôt c. 1400-1511."],
+["Diasporic community","Merchants or migrants living away from their homeland and blending cultures."],
+["Zheng He","Ming admiral who led seven huge voyages, 1405-1433."]],
+tip:"The CED highlights environmental knowledge (the monsoon winds) as a cause of growth, so use it. For effects, use diasporic communities and the spread of Islam. Zheng He makes a great contrast with Columbus: both were state-sponsored, but China stopped and Europe kept going.",
+con:"Portugal tries to take over this network by force (4.4) and captures Malacca in 1511. Compare with the Silk Roads in 2.7. Merchant communities in port cities return in 4.7."},
+
+{id:"2.4",t:"Trans-Saharan Trade Routes",s:"Trans-Saharan",th:["ECN","TEC","ENV","GOV","CDI"],
+sum:"Camel caravans crossed the Sahara to link West Africa with North Africa and the Mediterranean. Camels and camel saddles made the trade possible, gold and salt drove it, and it made Mali one of the richest empires on earth while carrying Islam into West Africa.",
+sec:[
+["Technology and environment",[
+"<b>Camels</b> can go days without water, carry heavy loads and walk on sand. They became common in the Sahara in the first centuries CE.",
+"<b>Camel saddles</b> let riders and cargo sit securely, so camels could carry more and riders could control and fight from them.",
+"Large organized <b>caravans</b>, sometimes thousands of camels, traveled between oases for safety and water."]],
+["What was traded",[
+"<b>From West Africa (south):</b> gold from fields such as Bambuk, Bure and later the Akan region; ivory; kola nuts; and enslaved people.",
+"<b>From North Africa (north):</b> <b>salt</b>, mined in the desert at Taghaza and essential for diet and preserving food in a hot climate; textiles; horses; copper; books and manufactured goods.",
+"Salt was scarce south of the desert and gold was scarce north of it, which made the gold-salt exchange very profitable."]],
+["The Mali Empire",[
+"Founded around 1235 by <b>Sundiata Keita</b>, Mali followed the earlier Ghana empire. It controlled and taxed the gold and salt trade.",
+"<b>Mansa Musa</b> (r. c. 1312-1337) made his famous <b>hajj</b> in 1324. He gave away so much gold in Cairo that gold lost value there for years, and Mali then appeared on European maps such as the Catalan Atlas (1375).",
+"<b>Timbuktu</b> became a center of trade and Islamic learning, with the Sankore mosque, schools and large manuscript libraries. Djenné and Gao were also key trading cities.",
+"Rulers converted to Islam, which gave them ties to Muslim merchants, literate administrators and prestige. They blended Islam with traditional beliefs, and much of the rural population kept local religions.",
+"Ibn Battuta visited Mali (1352-1353) and described its wealth and its Islamic practice."]],
+["Effects",[
+"Islam and Arabic literacy spread into West Africa through merchants and scholars.",
+"Trading cities grew, and states that could control and tax trade became rich and centralized.",
+"A trans-Saharan slave trade carried enslaved Africans to North Africa and the Middle East, long before the Atlantic slave trade began.",
+"Mali was later replaced by the <b>Songhai Empire</b> (3.1)."]]],
+terms:[
+["Trans-Saharan trade","Camel caravan trade across the Sahara linking West and North Africa."],
+["Camel saddle","Saddle design that let camels carry riders and cargo efficiently."],
+["Gold-salt trade","Exchange of West African gold for Saharan salt."],
+["Mali Empire","West African empire (c. 1235-1600s) enriched by gold and salt."],
+["Sundiata","Founder of the Mali Empire."],
+["Mansa Musa","Mali ruler whose 1324 hajj displayed enormous wealth."],
+["Timbuktu","Mali trading city and center of Islamic scholarship."],
+["Songhai","Empire that replaced Mali in the late 1400s."]],
+tip:"The CED framing: innovations in transportation (camel saddles, caravans) → more trade → stronger states (Mali) and cities (Timbuktu). Mansa Musa's hajj is perfect evidence of both Mali's wealth and its Islamic connections.",
+con:"Compare with the Silk Roads and the Indian Ocean in 2.7. Songhai rises in 3.1. Portuguese ships reach West African gold by sea in the 1400s (4.2), drawing some trade away from the desert routes."},
+
+{id:"2.5",t:"Cultural Consequences of Connectivity",s:"Cultural effects",th:["CDI","TEC"],
+sum:"Trade networks carried more than goods: religions, literature, art, science and technology moved too. This topic is about how ideas spread and about the travelers who wrote down what they saw.",
+sec:[
+["Religions spread and blend",[
+"<b>Buddhism</b> spread from India into China, Korea and Japan and changed as it went, producing forms such as Chan/Zen.",
+"<b>Hinduism and Buddhism</b> reached Southeast Asia with Indian merchants; temples such as Angkor Wat and Borobudur show this.",
+"<b>Islam</b> reached sub-Saharan Africa (Mali, the Swahili coast) and Southeast Asia (Malacca, Sumatra, Java) through merchants and Sufis.",
+"<b>Syncretism:</b> new religions blended with local practice, such as Islam mixed with African traditions, or Buddhism practiced alongside Shinto in Japan."]],
+["Science and technology move",[
+"<b>From China westward:</b> gunpowder, paper, printing and the compass.",
+"<b>From the Islamic world to Europe:</b> Greek philosophy and science preserved in Arabic were translated into Latin in Toledo and Sicily, along with Islamic medicine (Ibn Sina), astronomy and the astrolabe.",
+"<b>From India:</b> the decimal number system and zero passed through the Islamic world into Europe as “Arabic numerals.”",
+"These transfers laid groundwork for Europe's Renaissance and its later voyages of exploration."]],
+["Literary and artistic exchange",[
+"Persian and Arabic literature spread widely, including <i>The Thousand and One Nights</i> and Sufi poetry.",
+"<b>Blue-and-white porcelain</b> developed in Yuan China using cobalt blue imported from Persia, and was exported back to Persia and beyond.",
+"Mosques in West Africa, such as those in Timbuktu and Djenné, blended Islamic design with local mud-brick building."]],
+["Travelers and their accounts",[
+"<b>Ibn Battuta</b> (1304-c. 1368): a Moroccan Muslim scholar who traveled about 75,000 miles through West and East Africa, the Middle East, India, Southeast Asia and China. He served as a judge (qadi) in Delhi and the Maldives. His travel book, the <i>Rihla</i>, shows how connected the Muslim world was.",
+"<b>Marco Polo</b> (1254-1324): a Venetian merchant who traveled to Yuan China and served Kublai Khan. His account stirred European interest in Asia; Columbus owned a copy.",
+"<b>Margery Kempe</b> (c. 1373-after 1438): an English Christian mystic who made pilgrimages to Jerusalem, Rome and Santiago de Compostela. <i>The Book of Margery Kempe</i>, which she dictated, is often called the first autobiography in English and shows religious reasons for travel from a woman's point of view."]]],
+terms:[
+["Cultural diffusion","Spread of ideas, beliefs and technologies from one society to another."],
+["Syncretism","Blending of religious or cultural traditions."],
+["Ibn Battuta","Moroccan traveler who crossed the Islamic world (1325-1354)."],
+["Rihla","Ibn Battuta's travel account."],
+["Marco Polo","Venetian merchant who traveled to Yuan China."],
+["Margery Kempe","English mystic and pilgrim; dictated an early autobiography."],
+["Arabic numerals","Indian numbers, including zero, passed to Europe through the Islamic world."],
+["Blue-and-white porcelain","Chinese porcelain decorated with Persian cobalt; a symbol of exchange."]],
+tip:"Travelers make great sourcing questions on short answers and the DBQ. Think about point of view: Marco Polo was a European outsider impressed by China's wealth. Ibn Battuta was an educated Muslim judge who measured societies by Islamic standards; for example, he criticized how women in Mali dressed and mixed with men.",
+con:"Islamic and Greek knowledge in Europe feeds the Renaissance and later the Scientific Revolution. Travel accounts encourage European exploration (4.2). The Mongol role in these transfers is in 2.2."},
+
+{id:"2.6",t:"Environmental Consequences of Connectivity",s:"Crops & plague",th:["ENV","SIO","ECN"],
+sum:"Trade routes carried crops and germs. New crops improved diets and helped populations grow, while the bubonic plague killed tens of millions of people across Afro-Eurasia.",
+sec:[
+["Crops spread",[
+"<b>Champa rice</b> moved from Vietnam into China in the early 1000s and fed the Song population boom.",
+"<b>Bananas</b>, which originated in Southeast Asia, spread across Africa through Indian Ocean contact and supported population growth there.",
+"<b>Sugar, cotton and citrus</b> spread across Dar al-Islam to the Mediterranean; Muslims brought them to Spain and Sicily.",
+"New crops meant more food and population growth, and sometimes new irrigation and farming techniques."]],
+["The Black Death",[
+"Caused by the bacterium <i>Yersinia pestis</i> and spread by fleas on rats and other rodents. It probably began in Central Asia.",
+"It traveled along Mongol-era trade routes by land and sea. In 1346, during the Golden Horde's siege of Caffa in Crimea, plague broke out; Genoese ships then carried it to Sicily (1347) and around the Mediterranean.",
+"<b>Death toll:</b> roughly one-third to one-half of Europe's people. It also devastated China and the Middle East, including Cairo and Damascus.",
+"<b>Effects:</b> beyond Europe's labor shortages and revolts (1.6), the plague disrupted trade across Eurasia and contributed to the fall of the Yuan and the weakening of the other Mongol khanates."]],
+["Other environmental effects",[
+"<b>Deforestation:</b> in China, wood and charcoal were used up for iron smelting and shipbuilding.",
+"<b>Overgrazing and exhausted resources</b> contributed to Great Zimbabwe's decline.",
+"The <b>Little Ice Age</b> (beginning around 1300) brought colder weather and poor harvests. Trade didn't cause it, but it worsened the crises of the 1300s."]]],
+terms:[
+["Bubonic plague","Disease caused by Yersinia pestis, spread by fleas on rodents."],
+["Black Death","The plague pandemic of the 1340s-1350s."],
+["Caffa","Crimean port where plague broke out during a 1346 Mongol siege."],
+["Diffusion of crops","Spread of plants such as rice, bananas, sugar and citrus to new regions."],
+["Labor shortage","Too few workers after the plague, which pushed up wages."],
+["Little Ice Age","Cooler climate period beginning around 1300."]],
+tip:"Make the causal link explicit: closer connections through the Mongols and trade meant disease spread faster. The plague is a strong example for causation and for change over time, because it helps explain why serfdom declined in Western Europe.",
+con:"Compare with the Columbian Exchange (4.3): the same process of crops and diseases moving, but on a much larger scale. The plague's effects inside Europe are in 1.6."},
+
+{id:"2.7",t:"Comparison of Economic Exchange",s:"Comparing networks",th:["ECN","TEC","CDI"],
+sum:"Compare the Silk Roads, the Indian Ocean and the trans-Saharan network: what made each grow, what they carried, what technology they relied on and what they changed.",
+sec:[
+["Silk Roads",[
+"<b>Route:</b> overland across Central Asia, by camel caravan.",
+"<b>Goods:</b> mostly luxuries (silk, porcelain, spices, horses).",
+"<b>Key technology and practices:</b> caravanserai, bills of exchange, paper money and flying cash.",
+"<b>Key powers and cities:</b> the Mongols and Song/Yuan China; Kashgar and Samarkand.",
+"<b>What spread:</b> Buddhism, Islam, gunpowder, paper and the plague."]],
+["Indian Ocean",[
+"<b>Route:</b> by sea from East Africa to China, by dhow and junk.",
+"<b>Goods:</b> luxuries and bulk goods (textiles, spices, rice, timber, gold, ivory, enslaved people).",
+"<b>Key technology and knowledge:</b> monsoon winds, compass, astrolabe, lateen sail.",
+"<b>Key powers and cities:</b> the Swahili city-states, Gujarat, Calicut, Malacca and the Ming (Zheng He).",
+"<b>What spread:</b> Islam, diasporic communities, the Swahili language."]],
+["Trans-Saharan",[
+"<b>Route:</b> across the desert by camel caravan.",
+"<b>Goods:</b> gold, salt and enslaved people.",
+"<b>Key technology:</b> camel saddles and caravan organization.",
+"<b>Key powers and cities:</b> Mali (later Songhai) and Timbuktu.",
+"<b>What spread:</b> Islam and Arabic literacy into West Africa."]],
+["Similarities and differences",[
+"<b>Similar:</b> all three grew from 1200 to 1450 thanks to new technology and state support. All spread religion, especially Islam; all built wealthy trading cities; and all involved trading enslaved people.",
+"<b>Different:</b> the Indian Ocean carried the most goods, because sea transport is cheaper for heavy cargo. The Silk Roads depended most on political stability (the Mongols). Trans-Saharan trade depended most on one exchange, gold for salt. No single power controlled the Indian Ocean until Europeans tried in Unit 4."]]],
+terms:[
+["Network of exchange","Connected routes along which goods, people and ideas moved."],
+["Bulk goods","Heavy, lower-value goods such as grain or timber; profitable mostly by sea."],
+["Comparison skill","Explaining similarities and differences and the reasons for them."]],
+tip:"Example comparison thesis: “From 1200 to 1450 the Silk Roads and the Indian Ocean network both expanded because of new commercial technology and both spread Islam, but the Indian Ocean carried far more bulk goods because sea transport was cheaper and the monsoon winds made voyages predictable.”",
+con:"In Unit 4, Europeans enter the Indian Ocean network (4.4) and build a new Atlantic one (4.5). Compare these 1200-1450 networks with the global trade of 1450-1750 in a change-over-time essay."}
+]});
+U.push({n:3,t:"Land-Based Empires",y:"c. 1450 to 1750",w:"12 to 15%",
+idea:"Land-based empires such as the Ottoman, Safavid, Mughal, Qing, Russian and Songhai expanded dramatically, helped by gunpowder weapons. Rulers then had to hold vast, diverse populations together: they built bureaucracies, collected taxes, used religion, art and architecture to justify their rule, and either tolerated or suppressed religious and ethnic differences. Meanwhile, religious change reshaped societies.",
+why:"Unit 3 carries a lot of exam weight. The CED organizes it in four steps: how empires expanded (3.1), how rulers kept power (3.2), how belief systems changed (3.3) and how the empires compare (3.4). Learn the four categories of methods in 3.2 with one or two named examples for each.",
+dates:[
+["1453","Ottomans take Constantinople (Mehmed II)"],
+["1480","Moscow ends Mongol overlordship"],
+["1501","Ismail I founds the Safavid Empire; Shi'a Islam becomes the state religion"],
+["1514","Battle of Chaldiran: Ottoman guns defeat the Safavids"],
+["1517","Ottomans conquer Mamluk Egypt; Luther writes his 95 Theses"],
+["1526","Babur wins at Panipat and founds the Mughal Empire"],
+["1545-1563","Council of Trent launches the Catholic Reformation"],
+["1556-1605","Akbar rules the Mughal Empire"],
+["1591","Moroccan gunpowder army defeats Songhai at Tondibi"],
+["1603","Tokugawa shogunate begins in Japan"],
+["1618-1648","Thirty Years' War in Europe"],
+["1644","Manchus take Beijing and found the Qing dynasty"],
+["1683","Ottoman siege of Vienna fails"],
+["1699","Guru Gobind Singh founds the Sikh Khalsa"]],
+angles:[
+"<b>Causation:</b> explain how gunpowder helped a land empire expand (Constantinople, Chaldiran, Panipat, Tondibi).",
+"<b>Administration:</b> explain how rulers legitimized and consolidated power, using the four CED categories in 3.2.",
+"<b>Comparison:</b> compare how two empires treated religious minorities (Ottoman millets vs. Safavid forced conversion; Akbar vs. Aurangzeb).",
+"<b>Belief systems:</b> explain the causes and effects of the Protestant Reformation, or how the Ottoman-Safavid rivalry deepened the Sunni-Shi'a split.",
+"<b>Sources to practice with:</b> Ottoman miniature paintings, Mughal court histories, Luther's 95 Theses, Qing imperial portraits, images of the Taj Mahal or Versailles."],
+topics:[
+{id:"3.1",t:"Empires Expand",s:"Empires expand",th:["GOV","TEC"],
+sum:"Gunpowder weapons, cannons and armed trade let land-based empires expand dramatically after 1450. Historians call the Ottoman, Safavid and Mughal empires the “gunpowder empires,” but Qing China, Russia and Songhai also grew.",
+sec:[
+["Why gunpowder mattered",[
+"Gunpowder, invented in China, spread west through the Mongols and trade.",
+"Cannons could break medieval city walls, and muskets let foot soldiers defeat cavalry.",
+"Guns and trained armies were expensive, so states needed more tax revenue and stronger bureaucracies. Gunpowder rewarded centralized states.",
+"Historians Marshall Hodgson and William McNeill coined the term “gunpowder empires.”"]],
+["Ottoman Empire (1299 to 1922)",[
+"A Sunni Muslim Turkic state founded by Osman in Anatolia.",
+"<b>Mehmed II</b> conquered <b>Constantinople in 1453</b> with enormous cannons, ending the Byzantine Empire. Renamed Istanbul, it became the Ottoman capital.",
+"<b>Selim I</b> conquered Mamluk Egypt and Syria (1516-1517), gaining control of Mecca and Medina, and the Ottomans claimed the title of caliph.",
+"<b>Suleiman the Magnificent</b> (r. 1520-1566): the empire's peak. He took Hungary (Battle of Mohács, 1526), besieged Vienna (1529), dominated the eastern Mediterranean and issued legal codes (kanun), earning the name “the Lawgiver.”",
+"The <b>Janissaries</b> were elite infantry armed with guns (see 3.2).",
+"Defeat at sea at Lepanto (1571) and the failed siege of Vienna (1683) marked the limits of Ottoman expansion into Europe."]],
+["Safavid Empire (1501-1736)",[
+"Founded in Persia (Iran) by <b>Shah Ismail I</b>, who made <b>Twelver Shi'a Islam</b> the state religion and forced the Sunni population to convert.",
+"At the <b>Battle of Chaldiran (1514)</b>, Ottoman cannons and muskets crushed Safavid cavalry, and the Safavids then adopted gunpowder weapons themselves.",
+"<b>Shah Abbas I</b> (r. 1588-1629) modernized the army with guns and enslaved soldiers from the Caucasus (ghulams), moved the capital to Isfahan and promoted the silk and carpet trade."]],
+["Mughal Empire (1526-1857)",[
+"<b>Babur</b>, a Central Asian descendant of both Timur and Genghis Khan, invaded India. His cannons and muskets won the <b>Battle of Panipat (1526)</b> against the Delhi Sultanate.",
+"<b>Akbar</b> (r. 1556-1605) expanded across northern India and ruled with religious tolerance (3.2).",
+"<b>Aurangzeb</b> (r. 1658-1707) expanded the empire to its largest size, but his religious intolerance and constant wars provoked revolts by the Marathas and Sikhs. The empire declined after his death."]],
+["Qing China (1644-1912)",[
+"The <b>Manchus</b>, from northeast of China, took Beijing in 1644 after rebels brought down the Ming.",
+"The <b>Kangxi</b> (r. 1661-1722) and <b>Qianlong</b> (r. 1735-1796) emperors expanded into Taiwan (1683), Mongolia, Xinjiang and Tibet, making the Qing one of the largest empires in Chinese history."]],
+["Russia",[
+"<b>Ivan III</b> ended Mongol overlordship (1480). <b>Ivan IV</b> (“the Terrible”) was crowned tsar in 1547, conquered the khanates of Kazan (1552) and Astrakhan (1556), and began expansion into <b>Siberia</b>, driven by the fur trade and carried out largely by Cossack frontier fighters.",
+"<b>Peter the Great</b> (r. 1682-1725) modernized Russia on Western lines, built a navy, founded St. Petersburg and won access to the Baltic Sea."]],
+["Songhai Empire (1464 to 1591)",[
+"Songhai replaced Mali as West Africa's main power. <b>Sunni Ali</b> (r. 1464-1492) conquered Timbuktu and Djenné.",
+"<b>Askia Muhammad</b> (r. 1493-1528) built a bureaucracy, promoted Islam and made the hajj.",
+"A Moroccan army with firearms defeated Songhai at <b>Tondibi (1591)</b>, a clear example of gunpowder's power."]]],
+terms:[
+["Gunpowder empires","Ottoman, Safavid and Mughal empires, which expanded with firearms."],
+["Mehmed II","Ottoman sultan who took Constantinople in 1453."],
+["Suleiman the Magnificent","Ottoman sultan at the empire's height (r. 1520-1566)."],
+["Janissaries","Elite Ottoman infantry recruited through the devshirme."],
+["Twelver Shi'ism","Branch of Shi'a Islam made the Safavid state religion."],
+["Battle of Chaldiran","1514 Ottoman victory over the Safavids using gunpowder."],
+["Battle of Panipat","1526 victory that began Mughal rule in India."],
+["Manchus","People from Manchuria who founded the Qing dynasty."],
+["Tsar","Title of the Russian ruler (from “Caesar”)."],
+["Cossacks","Frontier warriors who led Russian expansion and sometimes rebelled."],
+["Songhai","West African empire defeated by Moroccan guns in 1591."]],
+tip:"The CED's key idea: land empires expanded using gunpowder, cannons and armed trade. For any 3.1 prompt, name the empire and a specific military event: Constantinople (1453), Chaldiran (1514), Panipat (1526) or Tondibi (1591).",
+con:"Compare with the Mongols (2.2), who conquered without gunpowder. Russia's push into Siberia parallels the maritime empires (4.4). These empires' later decline is in Unit 6."},
+
+{id:"3.2",t:"Empires: Administration",s:"Running empires",th:["GOV","CDI","SIO","ECN"],
+sum:"After conquest, rulers needed ways to legitimize and consolidate their power over huge, diverse populations. The CED groups their methods into four categories: bureaucratic elites and military professionals; religion, art and monumental architecture; policies toward diversity; and ways of collecting revenue.",
+sec:[
+["Bureaucratic elites and military professionals",[
+"<b>Ottoman devshirme:</b> Christian boys from the Balkans were taken from their families, converted to Islam and trained. The best became administrators, some rising to <b>grand vizier</b>; others became Janissaries. They depended entirely on the sultan, with no noble family to divide their loyalty.",
+"<b>Qing China</b> kept the Confucian civil service exam and bureaucracy. Key posts were often given in pairs, one Manchu and one Han Chinese official, to balance power.",
+"<b>Mughal mansabdars:</b> nobles held military and civil ranks and were paid through rights to collect revenue from land assignments. They were moved around so they couldn't build local power bases.",
+"<b>Tokugawa Japan:</b> samurai became <b>salaried</b> officials who lived on stipends from their lords. Under <b>alternate attendance</b> (sankin-kōtai), daimyo had to spend every other year in the capital, Edo, and leave their families there.",
+"<b>Safavids:</b> enslaved soldiers from the Caucasus (ghulams) balanced the power of the Qizilbash tribal cavalry."]],
+["Legitimacy through religion, art and architecture",[
+"<b>Religion:</b> Ottoman sultans claimed the title of caliph and protected Mecca and Medina. Safavid shahs promoted Shi'ism. Songhai rulers such as Askia Muhammad promoted Islam. European kings claimed <b>divine right</b> (authority directly from God) and backed Catholic or Protestant churches. Qing emperors claimed the Mandate of Heaven, performed Confucian rituals and patronized Tibetan Buddhism.",
+"<b>Art:</b> Ottoman miniature paintings celebrated sultans and their courts, and Qing imperial portraits and Mughal paintings glorified rulers.",
+"<b>Monumental architecture:</b> the Taj Mahal (built by Shah Jahan, 1632-1653), Louis XIV's Palace of Versailles, the Süleymaniye Mosque in Istanbul, and Shah Abbas's rebuilt capital of Isfahan.",
+"Court ceremonies and displays of wealth reminded nobles and subjects of the ruler's power."]],
+["Dealing with diversity",[
+"<b>Accommodation:</b> the Ottoman <b>millet system</b> let religious communities (Orthodox Christians, Armenians, Jews) run their own courts, schools and charities under their own leaders, in return for loyalty and the jizya. The Ottomans also welcomed Jews expelled from Spain in 1492.",
+"<b>Akbar</b> abolished the jizya (1564), appointed Hindus to high office, married Rajput princesses and hosted debates among religions. He promoted Din-i Ilahi, a blended court faith.",
+"<b>Suppression:</b> <b>Aurangzeb</b> brought back the jizya (1679) and destroyed some Hindu temples, which provoked revolts. Spain expelled its Jews (1492) and later the Moriscos (Muslim converts, 1609-1614) and used the Inquisition. The Safavids forced conversion to Shi'ism.",
+"<b>The Qing did both:</b> they kept the Chinese bureaucracy and Confucian culture, but forced Han men to wear the <b>queue</b> hairstyle as a sign of submission and banned Manchu-Han intermarriage."]],
+["Collecting revenue",[
+"<b>Ottoman tax farming:</b> the right to collect taxes in an area was sold to private bidders, who paid the state up front and kept whatever extra they collected. The state got money quickly, but peasants were often overtaxed.",
+"<b>Mughal zamindars:</b> local landholders collected land taxes from peasants for the state and kept a share. Akbar's minister Todar Mal surveyed land and based taxes on average harvests.",
+"<b>Tribute:</b> the Qing collected tribute from neighboring states such as Korea and Vietnam through the tributary system.",
+"<b>Russia</b> tightened serfdom and gave nobles land in exchange for service to the state."]]],
+terms:[
+["Devshirme","Ottoman system of taking Christian boys to train as loyal soldiers and officials."],
+["Grand vizier","Chief minister of the Ottoman government."],
+["Millet system","Ottoman self-government for religious communities."],
+["Jizya","Tax on non-Muslims; Akbar abolished it, Aurangzeb restored it."],
+["Tax farming","Selling the right to collect taxes to private individuals."],
+["Zamindar","Mughal landholder who collected taxes from peasants."],
+["Mansabdar","Mughal official holding a military and civil rank."],
+["Divine right","Belief that monarchs get their authority directly from God."],
+["Absolutism","A monarch holding unlimited power, as Louis XIV claimed to."],
+["Queue","Hairstyle forced on Han Chinese men by the Qing as a sign of loyalty."],
+["Sankin-kōtai","Japan's alternate attendance system for controlling the daimyo."]],
+tip:"The four CED categories make an easy outline for short-answer questions: (1) bureaucratic elites and military professionals, (2) religion, art and architecture, (3) policies toward diversity, (4) revenue. Back each with a named example.",
+con:"Compare with the Song bureaucracy (1.1) and Aztec tribute (1.4). Tax farming and zamindar abuses help explain later decline (Unit 6). Versailles and absolutism become targets of Enlightenment criticism (Unit 5)."},
+
+{id:"3.3",t:"Empires: Belief Systems",s:"Belief systems",th:["CDI","GOV"],
+sum:"Religion changed a lot between 1450 and 1750. Christianity split in the Protestant Reformation and the Catholic Church reformed itself. The Sunni-Shi'a divide hardened because of the Ottoman-Safavid rivalry. And Sikhism emerged in South Asia.",
+sec:[
+["The Protestant Reformation",[
+"<b>Causes:</b> corruption in the Catholic Church, especially the sale of <b>indulgences</b> (pardons for sin) to raise money for St. Peter's Basilica in Rome. Renaissance humanism encouraged people to read scripture for themselves, the <b>printing press</b> (Gutenberg, c. 1450) spread new ideas quickly, and many rulers wanted to escape the pope's power and take church lands.",
+"<b>Martin Luther</b> wrote his <b>95 Theses</b> (1517). He taught that people are saved by faith alone, that the Bible is the only religious authority, and that every believer can approach God directly. He translated the Bible into German.",
+"<b>John Calvin</b> (Geneva) taught <b>predestination</b>, the idea that God has already chosen who will be saved. Calvinism spread to the Netherlands, Scotland, France (the Huguenots) and England (the Puritans).",
+"<b>Henry VIII</b> broke with Rome and created the Church of England (Act of Supremacy, 1534), largely for political and dynastic reasons.",
+"<b>Effects:</b> religious wars, including the French Wars of Religion and the Thirty Years' War (1618-1648). The Peace of Augsburg (1555) and the Peace of Westphalia (1648) let rulers choose their state's religion. Popes lost power to states, and literacy rose as people read the Bible."]],
+["The Catholic Reformation (Counter-Reformation)",[
+"The <b>Council of Trent</b> (1545-1563) restated Catholic teaching (faith plus good works, the seven sacraments, the authority of Church tradition) and cracked down on abuses such as selling church offices.",
+"The <b>Jesuits</b> (Society of Jesus, founded 1540 by Ignatius of Loyola) built schools and sent missionaries to the Americas and Asia, including Francis Xavier to Japan and Matteo Ricci to Ming China.",
+"The Church also used the Inquisition, a list of banned books, and dramatic Baroque art and architecture.",
+"The CED's point: <b>both</b> reformations helped Christianity grow and spread."]],
+["The Sunni-Shi'a split hardens",[
+"<b>Origin (632):</b> a dispute over who should succeed Muhammad. Sunnis accepted chosen caliphs; Shi'a believed leadership belonged to Muhammad's son-in-law Ali and his descendants, the imams.",
+"The <b>Safavids</b> made Twelver Shi'ism the state religion (1501) and forced conversion, while the <b>Ottomans</b> were Sunni and claimed the caliphate.",
+"Their political and border wars, including Chaldiran (1514) and the fight over Iraq and Baghdad, deepened the religious divide. Religion and politics reinforced each other.",
+"The result lasts today: Iran is majority Shi'a."]],
+["Sikhism",[
+"Founded by <b>Guru Nanak</b> (1469-1539) in the Punjab, in northwest India, where Hinduism and Islam met. It was influenced by bhakti and Sufi devotion.",
+"<b>Beliefs:</b> one God (like Islam); karma and reincarnation (like Hinduism); rejection of caste, empty ritual and idol worship; and equality of all believers. Its scripture is the <b>Guru Granth Sahib</b>, and its holiest site is the Golden Temple at Amritsar.",
+"Mughal persecution (Aurangzeb executed Guru Tegh Bahadur in 1675) led Sikhs to militarize. Guru Gobind Singh founded the <b>Khalsa</b>, a community of committed, armed Sikhs, in 1699."]],
+["What continued",[
+"Religion still legitimized rulers everywhere, as in Unit 1.",
+"Blending continued: Akbar's Din-i Ilahi, and new African and Indigenous blends with Christianity in the Americas (4.5).",
+"Neo-Confucianism remained the official orthodoxy in Qing China."]]],
+terms:[
+["Protestant Reformation","16th-century break from the Catholic Church, starting with Luther (1517)."],
+["Indulgence","Church pardon for sins, sold to raise money."],
+["95 Theses","Luther's 1517 list of criticisms of Church practices."],
+["Predestination","Calvin's teaching that God has already chosen who will be saved."],
+["Counter-Reformation","The Catholic Church's reform and its response to Protestantism."],
+["Council of Trent","Catholic council (1545-1563) that defined doctrine and reformed abuses."],
+["Jesuits","Catholic order focused on education and missionary work."],
+["Sunni / Shi'a","The two main branches of Islam, divided over succession to Muhammad."],
+["Sikhism","Monotheistic religion founded by Guru Nanak in the Punjab."],
+["Khalsa","Community of initiated Sikhs, founded in 1699."]],
+tip:"The CED asks for continuity and change in belief systems. Change: Christianity split, and a new religion (Sikhism) emerged. Continuity: religion still legitimized rulers, and the Sunni-Shi'a split already existed but intensified.",
+con:"Protestant-Catholic rivalry drives European competition (4.2) and the Thirty Years' War (4.6). Jesuits go to Asia and the Americas (4.5). Sikh and Maratha resistance weakens the Mughals (4.6)."},
+
+{id:"3.4",t:"Comparison in Land-Based Empires",s:"Comparison",th:["GOV","CDI","SIO"],
+sum:"Topic 3.4 asks you to compare how different land empires expanded and kept power. Focus on legitimacy, administration, treatment of diversity and revenue.",
+sec:[
+["Ottomans vs. Mughals",[
+"<b>Similar:</b> Sunni Muslim rulers over very diverse subjects (Christians and Jews in the Ottoman Empire, a Hindu majority in India). Both used gunpowder armies and built great monuments.",
+"<b>Different:</b> the Ottomans recruited enslaved elites (devshirme) and ran communities through millets. The Mughals relied on Hindu Rajput allies, mansabdars and zamindars.",
+"<b>Change over time:</b> Akbar's tolerance gave way to Aurangzeb's intolerance."]],
+["Ottomans vs. Safavids",[
+"<b>Similar:</b> both were Islamic gunpowder empires that used enslaved soldiers (Janissaries and ghulams).",
+"<b>Different:</b> Sunni vs. Shi'a. The Ottomans tolerated non-Muslims through millets, while the Safavids forced Shi'a conversion on Sunni subjects."]],
+["Qing vs. Mughals",[
+"<b>Similar:</b> both were ruled by outsiders over a much larger population: Manchus over Han Chinese, Turko-Mongol Muslims over Hindus.",
+"<b>Different:</b> the Qing kept the exam bureaucracy but forced the queue. The Mughals, especially under Akbar, brought Hindu elites into power."]],
+["European monarchies vs. Asian empires",[
+"<b>Similar:</b> rulers everywhere centralized power. Louis XIV built Versailles and claimed absolute power, just as the Mughals built the Taj Mahal.",
+"<b>Different:</b> Spain pushed for religious uniformity through expulsions and the Inquisition, while the Ottomans accepted religious diversity through the millet system."]],
+["Common patterns",[
+"Every empire used religion and monumental architecture to legitimize its rulers.",
+"Every empire relied on peasant agriculture and taxes, which often caused unrest.",
+"Every empire had to manage diverse populations, by tolerating them, suppressing them or doing some of both."]]],
+terms:[
+["Legitimacy","Accepted right to rule."],
+["Consolidation","Strengthening control over conquered territory."],
+["Accommodation vs. suppression","Tolerating differences vs. forcing uniformity."]],
+tip:"For comparison essays, contrast tolerance and suppression with specific policies: Akbar abolishing the jizya vs. Aurangzeb restoring it; the Ottoman millet system vs. Spain expelling its Jews.",
+con:"Use the same categories as 1.7 to show change from 1200-1450 to 1450-1750, and compare these land-based empires with the maritime empires of Unit 4."}
+]});
+U.push({n:4,t:"Transoceanic Interconnections",y:"c. 1450 to 1750",w:"12 to 15%",
+idea:"European states used new maritime technology to cross the oceans and link the Eastern and Western Hemispheres for the first time. Portugal and Spain went first; the Dutch, English and French followed. The results were the Columbian Exchange, maritime empires, the Atlantic slave trade, a global economy built on silver, and new social hierarchies. There was also resistance, and Asian and African states that stayed strong and set their own terms.",
+why:"Unit 4 carries a lot of exam weight and is the hinge of the course: the first global connections. Expect causation questions (why exploration began, why demand for labor rose) and change-over-time questions (how trade and labor systems changed after 1450). Remember that the land empires of Unit 3 existed at the same time.",
+dates:[
+["1415","Portugal captures Ceuta in North Africa"],
+["1488","Bartolomeu Dias rounds the Cape of Good Hope"],
+["1492","Columbus reaches the Caribbean for Spain"],
+["1494","Treaty of Tordesillas divides claims between Spain and Portugal"],
+["1498","Vasco da Gama reaches Calicut, India"],
+["1511","Portugal seizes Malacca"],
+["1519-1521","Cortés and Indigenous allies conquer the Aztec Empire"],
+["1519-1522","The Magellan and Elcano expedition sails around the world"],
+["1532-1533","Pizarro conquers the Inca Empire"],
+["1545","Silver discovered at Potosí"],
+["1571","Spain founds Manila; galleons link Asia and the Americas"],
+["1600, 1602","English and Dutch East India Companies chartered"],
+["1630s","Tokugawa Japan restricts contact with Europeans"],
+["1680","Pueblo Revolt drives the Spanish from New Mexico"]],
+angles:[
+"<b>Causation:</b> explain the causes of European exploration: economic, religious, political and technological.",
+"<b>Effects:</b> explain the effects of the Columbian Exchange on the Americas and on Afro-Eurasia.",
+"<b>Labor:</b> explain how and why labor systems changed in the Americas (encomienda, mit'a, hacienda, chattel slavery).",
+"<b>Global trade:</b> explain the role of silver, or how Asian states such as Tokugawa Japan and Qing China controlled European traders.",
+"<b>Sources to practice with:</b> casta paintings, Bartolomé de las Casas, the Treaty of Tordesillas, images of Potosí, accounts of Queen Nzinga's diplomacy."],
+topics:[
+{id:"4.1",t:"Technological Innovations from 1450 to 1750",s:"Technology",th:["TEC","CDI","ENV"],
+sum:"Knowledge and technology from the Classical, Islamic and Asian worlds spread to Europe. Combined with new ship designs and better knowledge of winds and currents, they made it possible to cross oceans.",
+sec:[
+["Borrowed technologies",[
+"<b>Magnetic compass</b> (from China): showed direction even without stars.",
+"<b>Astrolabe</b> (Greek in origin, perfected in the Islamic world): measured the angle of the sun or stars to find latitude.",
+"<b>Lateen sail</b> (from Arab and Indian Ocean sailors): let ships sail closer into the wind.",
+"<b>Sternpost rudder</b> (from China): better steering for large ships.",
+"<b>Gunpowder</b> (from China): cannons mounted on ships made European fleets dangerous.",
+"Ptolemy's geography, Islamic mapmaking and the <b>printing press</b> spread maps and travel accounts widely."]],
+["New ship designs",[
+"<b>Caravel</b> (Portugal, 1400s): small, fast and easy to steer. It combined lateen and square sails and had a shallow hull for exploring coasts and rivers. Dias and Columbus (the Niña and Pinta) sailed caravels.",
+"<b>Carrack:</b> larger, with three or four masts and room for more cargo, supplies and cannons on long voyages, such as Columbus's Santa María and da Gama's fleet.",
+"<b>Fluyt</b> (Dutch, late 1500s): a cheap cargo ship with a huge hold and a small crew. It helped the Dutch dominate trade in the 1600s.",
+"<b>Galleon:</b> a large armed ship used for Spain's treasure fleets and the Manila galleons."]],
+["Winds, currents and maps",[
+"Sailors learned the Atlantic's wind patterns. Portuguese captains swung far out into the ocean to catch westerly winds home (the “volta do mar”), and Columbus rode the northeast trade winds west.",
+"Better charts and the <b>Mercator projection</b> (1569), a map that let sailors plot straight compass courses, improved navigation.",
+"Prince Henry “the Navigator” of Portugal (1394-1460) sponsored voyages and gathered sailors and mapmakers."]]],
+terms:[
+["Caravel","Small, maneuverable Portuguese ship used for exploration."],
+["Carrack","Large ship for long-distance cargo and cannons."],
+["Fluyt","Efficient Dutch cargo ship."],
+["Galleon","Large armed sailing ship, used for Spanish treasure fleets."],
+["Magnetic compass","Chinese invention for finding direction."],
+["Astrolabe","Instrument for finding latitude."],
+["Lateen sail","Triangular sail adopted from Indian Ocean sailors."],
+["Mercator projection","1569 map projection that helped navigators plot courses."]],
+tip:"The CED stresses that these technologies came from many cultures and were adopted by Europeans. Writing that “European ships combined Asian and Islamic innovations (the compass, astrolabe and lateen sail) with new designs like the caravel” earns credit and shows nuance.",
+con:"Compare with Indian Ocean technology and Zheng He's ships (2.3). This technology makes the voyages and empires of 4.2 and 4.4 possible."},
+
+{id:"4.2",t:"Exploration: Causes and Events from 1450 to 1750",s:"Exploration",th:["GOV","ECN","CDI"],
+sum:"European states sponsored ocean exploration for economic, religious and political reasons. Portugal sailed around Africa to Asia, Spain crossed the Atlantic and then the Pacific, and England, France and the Netherlands searched for northern routes to Asia.",
+sec:[
+["Motives: “God, gold and glory”",[
+"<b>Economic:</b> buy Asian spices and silk directly, cutting out Venetian and Muslim middlemen, reach African gold, and build national wealth in gold and silver (mercantilism, 4.5).",
+"<b>Religious:</b> spread Christianity and carry on the crusading spirit of the Reconquista.",
+"<b>Political:</b> rivalry among European states, and centralizing monarchs (such as Spain after 1492) who wanted prestige and new revenue.",
+"These voyages were possible because of new technology (4.1) and state funding."]],
+["Portugal",[
+"Prince Henry sponsored voyages down Africa's west coast to Madeira, the Azores and Cape Verde. By the 1440s the Portuguese were trading for gold and enslaved Africans.",
+"<b>Bartolomeu Dias</b> rounded the Cape of Good Hope (1488).",
+"<b>Vasco da Gama</b> reached Calicut in India (1498), opening a sea route to Asia.",
+"Portugal built a chain of forts and trading posts: Elmina (1482), Goa (1510), Malacca (1511), Hormuz (1515) and Macau (1557).",
+"<b>Pedro Álvares Cabral</b> reached Brazil in 1500."]],
+["Spain",[
+"Ferdinand and Isabella sponsored <b>Christopher Columbus</b> (1492) right after finishing the Reconquista. He reached the Caribbean, believing he was in Asia.",
+"<b>Treaty of Tordesillas</b> (1494): the pope helped draw a line splitting new lands between Spain (west) and Portugal (east), which is why Brazil became Portuguese.",
+"<b>Magellan</b>, a Portuguese captain sailing for Spain, led the first expedition around the world (1519-1522). He was killed in the Philippines, and Juan Sebastián Elcano completed the voyage.",
+"Conquistadors followed: Cortés against the Aztecs and Pizarro against the Inca (4.4)."]],
+["England, France and the Netherlands",[
+"They searched for a <b>Northwest Passage</b> to Asia: John Cabot for England (1497, Newfoundland), Jacques Cartier for France (1534, the St. Lawrence River), and Henry Hudson for the Dutch and English (1609-1611).",
+"They later built colonies and chartered trading companies (4.4)."]],
+["Effects",[
+"The hemispheres were linked, which led to the Columbian Exchange and new empires.",
+"Venice and some overland routes declined, and Portugal's sea trade drew some gold away from the trans-Saharan routes.",
+"The Atlantic slave trade began."]]],
+terms:[
+["God, gold and glory","Shorthand for the religious, economic and political motives for exploration."],
+["Prince Henry the Navigator","Portuguese prince who sponsored early voyages along Africa."],
+["Vasco da Gama","Reached India by sea in 1498."],
+["Christopher Columbus","Reached the Caribbean in 1492 for Spain."],
+["Treaty of Tordesillas","1494 line dividing claims between Spain and Portugal."],
+["Magellan","Led the first expedition to circle the globe (completed 1522)."],
+["Northwest Passage","Hoped-for sea route to Asia through North America."],
+["Conquistador","Spanish conqueror in the Americas."]],
+tip:"Know which state sponsored which voyage and why. A strong causation answer: “Portugal's search for a sea route to Asian spices, driven by profit and the wish to bypass Venetian and Muslim middlemen, led to da Gama's 1498 voyage, which gave Portugal a trading-post empire in the Indian Ocean.”",
+con:"Contrast with Zheng He (2.3): China's voyages were diplomatic and stopped, while Europe's were commercial and competitive and kept going. The Reconquista (1.6) leads straight into Spanish sponsorship."},
+
+{id:"4.3",t:"Columbian Exchange",s:"Columbian Exchange",th:["ENV","ECN","SIO"],
+sum:"After 1492, plants, animals, diseases and people moved between the Eastern and Western Hemispheres. Historian Alfred Crosby named this the Columbian Exchange (1972). It transformed diets, environments and populations worldwide.",
+sec:[
+["Disease",[
+"Afro-Eurasian diseases such as <b>smallpox</b>, <b>measles</b>, <b>malaria</b>, influenza and typhus crossed the Atlantic, often unintentionally along with carriers like rats and mosquitoes.",
+"Indigenous Americans had no immunity. In many regions up to 90 percent of the population died within a century or so; estimates of the total loss run into the tens of millions.",
+"<b>Effects:</b> conquest became easier. Smallpox struck Tenochtitlan in 1520, and the Inca fell into civil war after their emperor died of disease. Labor shortages followed, which pushed colonizers to import enslaved Africans, and whole cultures and bodies of knowledge were lost.",
+"Syphilis may have traveled from the Americas to Europe, though historians debate this."]],
+["From the Americas to Afro-Eurasia",[
+"<b>Food crops:</b> maize (corn), potatoes, manioc (cassava), sweet potatoes, tomatoes, chili peppers, beans, squash, cacao and peanuts.",
+"<b>New staples:</b> potatoes in Europe (Ireland, Prussia, Russia), maize and manioc in Africa, and maize and sweet potatoes in China. These crops grew in poor soils and improved nutrition, feeding population growth across Afro-Eurasia; China's population roughly doubled in the 1700s.",
+"<b>Cash crops:</b> <b>tobacco</b> spread worldwide."]],
+["From Afro-Eurasia to the Americas",[
+"<b>Domesticated animals:</b> horses, cattle, pigs, sheep and chickens. Horses transformed life on the Great Plains, where the Comanche and Lakota became mounted hunters.",
+"<b>Grains and fruits:</b> wheat, citrus, grapes and, later, coffee.",
+"<b>Sugar:</b> grown on plantations with coerced labor in Brazil and the Caribbean and exported mostly to Europe and the Middle East.",
+"<b>Foods brought by enslaved Africans:</b> okra, rice, yams and black-eyed peas. Rice farming in South Carolina depended on West African skill."]],
+["Environmental change",[
+"<b>Deforestation and soil depletion</b> spread with European farming and settlement. Sugar plantations stripped forests from Caribbean islands and Brazil's coast.",
+"Grazing animals trampled Indigenous fields, and invasive species spread.",
+"Silver mining poisoned land and workers with the mercury used in refining."]],
+["People moved too",[
+"Europeans migrated to the Americas.",
+"About <b>12.5 million</b> Africans were forced onto ships in the transatlantic slave trade (1500s to 1860s), and about 10.7 million survived the voyage. Most were taken in the 1700s.",
+"Mixed populations formed, and new social categories followed (4.7)."]]],
+terms:[
+["Columbian Exchange","Transfer of plants, animals, diseases and people between hemispheres after 1492."],
+["Smallpox","Deadliest disease for Indigenous Americans after contact."],
+["Demographic collapse","Massive population loss among Indigenous peoples."],
+["Maize, potatoes, manioc","American staples that boosted Afro-Eurasian populations."],
+["Cash crop","Crop grown for sale and export, such as sugar or tobacco."],
+["Plantation","Large farm producing cash crops with coerced labor."],
+["Deforestation","Clearing forests, for example for sugar plantations."]],
+tip:"Know the CED's five points: (1) disease devastated Indigenous populations; (2) American foods became staples in Afro-Eurasia; (3) cash crops were grown with coerced labor; (4) Afro-Eurasian crops and animals, plus foods carried by enslaved Africans, came to the Americas; (5) the environment was damaged by deforestation and soil depletion.",
+con:"Compare with the Black Death (2.6): the same process on a much larger scale. Disease and labor shortages drive the labor systems in 4.4, sugar drives the Atlantic system (4.5), and new mixed populations lead to the casta system (4.7)."},
+
+{id:"4.4",t:"Maritime Empires Established",s:"Empires built",th:["GOV","ECN","SIO"],
+sum:"European maritime empires took two forms. In Africa and Asia, where Europeans lacked the power to conquer, they built trading-post empires. In the Americas, disease and conquest let them seize land for settler and plantation colonies. Labor systems changed drastically to support these empires.",
+sec:[
+["Trading-post empires in Africa and Asia",[
+"<b>Portugal</b> built fortified posts (Elmina, Goa, Malacca, Hormuz, Macau) and used “armed trade”: ship cannons and a pass system (the cartaz) that forced Indian Ocean merchants to buy Portuguese permits.",
+"<b>The Dutch</b> (VOC) took over much of Portugal's Asian trade. They made Batavia (Jakarta, 1619) their base, seized a monopoly on nutmeg and cloves in the Spice Islands (brutally, as in the Banda Islands massacre of 1621) and founded the Cape Colony (1652).",
+"<b>The British East India Company</b> set up trading posts in India (Surat, Madras, Bombay, Calcutta), most of them with Mughal permission.",
+"These posts were profitable but did not control Asian empires. Europeans were mostly one more set of merchants inside existing Asian trade.",
+"In <b>West and Central Africa</b>, trading posts shifted the balance of power inland. Some states, such as Dahomey and later Asante, grew stronger by selling captives for guns, while others, such as Kongo, were destabilized."]],
+["Conquest and colonies in the Americas",[
+"<b>Cortés and the Aztecs</b> (1519-1521): thousands of Indigenous allies, especially the Tlaxcalans who resented Aztec rule, fought alongside a few hundred Spaniards. Smallpox, horses, steel and guns helped, and the interpreter Malinche (Doña Marina) translated and negotiated for Cortés.",
+"<b>Pizarro and the Inca</b> (1532-1533): the empire was already weakened by smallpox and a civil war between the brothers Atahualpa and Huáscar.",
+"Spain ruled through <b>viceroyalties</b> (New Spain, Peru) and spread Catholicism through missions.",
+"<b>Portugal</b> built sugar plantations in Brazil.",
+"<b>England, France and the Netherlands</b> founded colonies in North America and the Caribbean: Jamestown (1607), Quebec (1608), New Amsterdam (1620s), and sugar islands such as Barbados, Jamaica and Saint-Domingue.",
+"<b>Russia</b>, a land power, pushed across Siberia for furs, a land-based parallel to maritime expansion."]],
+["Labor systems",[
+"<b>Chattel slavery:</b> enslaved people were legal property for life, and their children inherited that status. Demand for enslaved Africans soared with sugar plantations in Brazil and the Caribbean, especially as Indigenous populations collapsed.",
+"<b>Slavery inside Africa</b> continued in older forms, such as household slaves, slaves as signs of wealth, and export to the Mediterranean and Indian Ocean. It differed from the plantation chattel slavery of the Americas.",
+"<b>Encomienda</b> (Spanish): colonists received the right to Indigenous labor and tribute in exchange for supposedly protecting them and converting them to Christianity. Abuses brought criticism from Bartolomé de las Casas and reforms in the New Laws (1542).",
+"<b>Hacienda:</b> large estates in Spanish America where Indigenous and mixed-race workers were often trapped by debt.",
+"<b>Mit'a, Spanish version:</b> the Spanish adapted the Inca labor tax to force Indigenous men to work in silver mines such as Potosí, under deadly conditions.",
+"<b>Indentured servitude:</b> Europeans worked a fixed number of years, often four to seven, in exchange for passage to the colonies. It was common in early English colonies.",
+"Peasant and artisan labor intensified worldwide as demand grew: Russian serfdom tightened, and Indian textile workers produced more for export."]]],
+terms:[
+["Trading-post empire","Network of coastal forts and posts that controlled trade but little land."],
+["Armed trade","Using naval force to control or tax trade."],
+["Conquistador","Spanish conqueror, such as Cortés or Pizarro."],
+["Viceroyalty","Spanish colonial province ruled by a viceroy for the king."],
+["Chattel slavery","Hereditary slavery in which people are legal property."],
+["Encomienda","Spanish grant of Indigenous labor and tribute to colonists."],
+["Hacienda","Large Spanish-American estate using dependent labor."],
+["Indentured servitude","Labor for a fixed term in exchange for passage."],
+["Bartolomé de las Casas","Spanish priest who denounced the abuse of Indigenous people."]],
+tip:"Separate the CED's two models: trading-post empires (Africa and Asia: coastal forts, little territory) and territorial empires (the Americas: conquest, settlement, plantations). Be ready to explain why labor demand rose: Indigenous populations collapsed while sugar production boomed.",
+con:"The Inca mit'a (1.4) becomes the Spanish mit'a, and Malacca (2.3) falls to Portugal. Resistance to these empires is in 4.6, and the racial hierarchies they created are in 4.7."},
+
+{id:"4.5",t:"Maritime Empires Maintained and Developed",s:"Empires maintained",th:["ECN","GOV","SIO","CDI"],
+sum:"Once established, maritime empires were kept going by mercantilism, joint-stock companies, the worldwide flow of silver and the Atlantic system. Meanwhile some Asian states limited European influence, and older regional trade networks kept thriving.",
+sec:[
+["Mercantilism and joint-stock companies",[
+"<b>Mercantilism:</b> the theory that the world's wealth (measured in gold and silver) is limited, so a nation gets rich by exporting more than it imports. Colonies should supply raw materials and buy finished goods only from their home country.",
+"States granted monopolies, set tariffs and restricted colonial trade; England's Navigation Acts (1651) are an example. Mercantilism fueled competition and wars among European states.",
+"<b>Joint-stock companies:</b> investors bought shares, pooling money and spreading risk, which made expensive voyages affordable. The <b>British East India Company</b> (1600) and the <b>Dutch East India Company (VOC)</b> (1602) held state charters, monopolies and private armies, and could sign treaties."]],
+["Silver and the first global economy",[
+"Huge silver mines at <b>Potosí</b> (in today's Bolivia, 1545) and Zacatecas (Mexico) were worked with mit'a and other coerced labor. Japan was also a major silver producer.",
+"Silver went to Spain on treasure fleets and paid for wars and imports, but the flood of it helped cause inflation in Europe (the “price revolution”).",
+"<b>China pulled in silver:</b> the Ming “single whip” reforms (1570s and 1580s) required taxes to be paid in silver, so Chinese demand was enormous. Chinese silk, porcelain and tea flowed out in return.",
+"The <b>Manila galleons</b> (from 1565; Manila founded 1571) carried American silver across the Pacific from Acapulco to Manila to buy Chinese goods. For the first time, trade circled the globe."]],
+["The Atlantic system",[
+"<b>Europe to Africa:</b> textiles, guns, metal goods and alcohol.",
+"<b>Africa to the Americas:</b> enslaved Africans, carried on the deadly <b>Middle Passage</b>, where roughly one in eight died on average.",
+"<b>The Americas to Europe:</b> sugar, tobacco, cotton, rum and silver.",
+"This “triangular trade” moved goods, wealth and free and unfree people, and mixed African, American and European cultures. New blended religions such as Vodou, Santería and Candomblé, and new languages and music, emerged."]],
+["Asian and African states on their own terms",[
+"Older regional markets kept thriving. Europeans often acted as carriers within Asian trade; for example, the Dutch shipped Japanese silver and copper to China.",
+"<b>Tokugawa Japan</b> expelled most Europeans, banned Christianity and persecuted Japanese Christians. By 1641 its only European trading partner was the Dutch, confined to Dejima island at Nagasaki, alongside Chinese merchants.",
+"<b>Qing China</b> tightly controlled European trade and in 1757 confined it to Guangzhou (Canton).",
+"The <b>Mughals</b> allowed European trading posts, but Europeans remained minor players until the 1700s.",
+"<b>African states</b> such as Asante and Dahomey controlled the terms of the coastal slave trade, and Europeans rarely moved inland before the 1800s."]],
+["Religion in the empires",[
+"Catholic missionaries (Jesuits, Franciscans, Dominicans) converted many people in the Americas and the Philippines.",
+"Indigenous and African beliefs blended with Christianity. The Virgin of Guadalupe (1531) is a well-known Mexican example.",
+"Jesuits in China (Matteo Ricci) and Japan won limited converts, and Japan eventually banned Christianity."]]],
+terms:[
+["Mercantilism","Economic policy aiming for a favorable balance of trade and stores of gold and silver."],
+["Joint-stock company","Investor-owned company sharing profits and risks."],
+["VOC","Dutch East India Company (1602)."],
+["Potosí","Huge silver mine in the Andes, worked with coerced labor."],
+["Manila galleons","Ships carrying American silver to Manila to buy Chinese goods."],
+["Single whip reform","Ming tax reform requiring payment in silver."],
+["Triangular trade","Atlantic trade among Europe, Africa and the Americas."],
+["Middle Passage","Forced voyage of enslaved Africans across the Atlantic."],
+["Creolization","Mixing of cultures into new forms in the Americas."],
+["Tokugawa shogunate","Military government of Japan (1603-1868) that limited European contact."]],
+tip:"Silver is the glue of the 1450 to 1750 global economy: use it to connect the Americas (Potosí), Europe (Spain) and Asia (Ming and Qing China). Asian states controlling European traders is a strong complexity point, because Europe did not dominate Asia in this period.",
+con:"Silver shows how the networks of 1200 to 1450 (2.7) became global, and missionaries carry the Catholic Reformation abroad (3.3). Mercantilism is challenged by Adam Smith and capitalism in Unit 5."},
+
+{id:"4.6",t:"Internal and External Challenges to State Power",s:"Challenges to power",th:["GOV","SIO","ECN"],
+sum:"As states expanded and centralized, they faced challenges: rivals competing over trade routes, wars between states, and resistance from their own subjects and from colonized peoples.",
+sec:[
+["Competition over trade routes",[
+"<b>Oman vs. Portugal in the Indian Ocean:</b> Oman drove the Portuguese out of Muscat (1650) and Mombasa (1698), then built its own trading empire along the Swahili coast.",
+"<b>Piracy in the Caribbean:</b> pirates and privateers, often licensed by England, France or the Netherlands (Francis Drake, for example), attacked Spanish treasure ships.",
+"The Dutch fought the Portuguese for Asian trade (taking Malacca in 1641), and the English and Dutch fought a series of wars over trade."]],
+["Rivalries between states",[
+"<b>Thirty Years' War</b> (1618-1648): it began as a Catholic and Protestant conflict in the Holy Roman Empire and became a struggle for power among the Habsburgs, France and Sweden. It devastated central Europe. The <b>Peace of Westphalia</b> (1648) established the principle that states are sovereign within their own borders.",
+"<b>Ottoman and Safavid wars</b> over territory and religion ran through the 1500s and 1600s.",
+"<b>Spain vs. England:</b> the Spanish Armada was defeated in 1588."]],
+["Local resistance and rebellion",[
+"<b>The Fronde</b> (France, 1648-1653): nobles and courts revolted against royal taxes and centralization while Louis XIV was a child. Afterward he concentrated power even more tightly (Versailles).",
+"<b>Cossack revolts</b> (Russia): Stenka Razin's rebellion (1670-1671) united peasants and Cossacks against serfdom and the tsar's officials.",
+"<b>Marathas vs. Mughals:</b> the Hindu Maratha state under Shivaji (1630-1680) fought Aurangzeb for decades and drained Mughal strength.",
+"<b>Queen Nzinga</b> of Ndongo and Matamba (Angola, r. 1624-1663) resisted Portuguese expansion and slave raiding with both diplomacy and war, sometimes allying with the Dutch.",
+"<b>Pueblo Revolt</b> (1680): Pueblo peoples led by Popé drove the Spanish out of New Mexico for about twelve years, resisting forced labor and attacks on their religion.",
+"<b>Metacom's War</b> (King Philip's War, 1675-1678): the Wampanoag leader Metacom led a Native alliance against English settlers in New England and was defeated.",
+"<b>Maroon societies:</b> communities of people who escaped slavery, in Jamaica, Suriname and Brazil, where Palmares lasted most of the 1600s.",
+"<b>Shimabara Rebellion</b> (Japan, 1637-1638): a peasant uprising, many of them Christians, that led the Tokugawa to close Japan further."]]],
+terms:[
+["Peace of Westphalia","1648 treaties ending the Thirty Years' War; established state sovereignty."],
+["Privateer","Private ship licensed by a government to attack enemy ships."],
+["The Fronde","French revolts against royal centralization, 1648-1653."],
+["Marathas","Hindu state in western India that fought the Mughals."],
+["Queen Nzinga","Ruler of Ndongo and Matamba who resisted the Portuguese."],
+["Pueblo Revolt","1680 uprising that expelled the Spanish from New Mexico."],
+["Metacom's War","1675-1678 Native war against New England settlers."],
+["Maroons","People who escaped slavery and formed free communities."]],
+tip:"Sort challenges into the three CED buckets: competition over trade routes, rivalries between states, and local resistance. Rebellions are good evidence for explaining why states centralized further or why they declined.",
+con:"Maratha and Sikh resistance weakens the Mughals (3.1, 3.3), and Westphalia reflects the conflicts of the Reformation (3.3). Resistance to colonial rule continues in the revolutions of Unit 5."},
+
+{id:"4.7",t:"Changing Social Hierarchies from 1450 to 1750",s:"Social order",th:["SIO","ECN","GOV"],
+sum:"Conquest and global trade created new elites and new hierarchies of race, ethnicity and gender. At the same time, older elites gained or lost power as monarchs centralized.",
+sec:[
+["New political and economic elites",[
+"<b>Manchus</b> in Qing China: a small ruling minority over a huge Han majority.",
+"<b>Creoles</b> in Spanish America: people of Spanish descent born in the Americas. Many were wealthy landowners, but they ranked below <b>peninsulares</b> (people born in Spain) for top government and church posts. That resentment later fueled independence movements (Unit 5).",
+"<b>European gentry:</b> landowners below the nobility who grew richer from commercial farming, especially in England.",
+"<b>Urban commercial entrepreneurs:</b> merchants and bankers in port cities around the world, such as Amsterdam, London, Seville, Lisbon, Manila, Guangzhou and Surat, got rich from global trade."]],
+["Older elites rise and fall",[
+"<b>Zamindars</b> in the Mughal Empire gained or lost power depending on the emperor's strength.",
+"<b>European nobles</b> lost political power to absolute monarchs; at Versailles, Louis XIV turned them into courtiers. They kept their privileges, though.",
+"<b>Daimyo</b> in Japan were brought under the Tokugawa shoguns' control through alternate attendance.",
+"<b>Russian boyars</b> (nobles) were subordinated to the tsars. Peter the Great's Table of Ranks (1722) based status on state service."]],
+["Race, ethnicity and the casta system",[
+"Huge population changes in the Americas (Indigenous decline, African slavery, European migration and intermarriage) produced new racial and ethnic categories.",
+"The <b>Spanish casta system</b> ranked people by ancestry: peninsulares, then creoles, then mestizos (European and Indigenous) and mulattoes (European and African), then zambos (African and Indigenous), with Indigenous and African people at the bottom. The exact order varied, and “casta paintings” illustrated the categories.",
+"Your place in the hierarchy decided your taxes, your legal rights and which jobs you could hold.",
+"In British North America, laws drew a sharper line between Black and white and tied slavery to race."]],
+["Gender and family",[
+"<b>West Africa:</b> the Atlantic slave trade took about twice as many men as women. Women did more of the farm and economic work, polygyny became more common, and some women gained power (Queen Nzinga).",
+"<b>The Americas:</b> relationships between European men and Indigenous or African women, often forced, created mixed-race populations.",
+"Patriarchy continued in Europe and Asia, though some elite women gained influence behind the throne, such as Hürrem Sultan in the Ottoman Empire and Nur Jahan in Mughal India.",
+"Sephardic Jews expelled from Spain (1492) and Portugal (1497) settled in the Ottoman Empire and the Netherlands and formed trading networks."]]],
+terms:[
+["Peninsulares","People born in Spain living in the colonies; top of the casta hierarchy."],
+["Creoles","People of Spanish descent born in the Americas."],
+["Mestizo","Person of mixed European and Indigenous ancestry."],
+["Mulatto","Person of mixed European and African ancestry."],
+["Casta system","Spanish colonial hierarchy based on ancestry."],
+["Gentry","Landowners below the nobility."],
+["Boyars","Russian noble class."],
+["Daimyo","Japanese regional lords."]],
+tip:"The CED asks how political, economic, cultural and demographic factors changed society. The casta system is the go-to example of demographic change producing social change.",
+con:"Compare with older hierarchies: caste in South Asia (1.3) and European feudalism (1.6). The casta system grows out of conquest and the slave trade (4.4), and creole resentment leads to Latin American independence in Unit 5."},
+
+{id:"4.8",t:"Continuity and Change from 1450 to 1750",s:"Continuity & change",th:["ECN","SIO","GOV"],
+sum:"Topic 4.8 pulls the period together: what changed and what stayed the same between 1450 and 1750, especially in trade, labor and society.",
+sec:[
+["Major changes",[
+"The hemispheres were connected for the first time, and silver held together the first global trade network.",
+"The Columbian Exchange reshaped diets, populations and environments.",
+"The Atlantic slave trade and plantation economies grew enormously, and slavery in the Americas became tied to race.",
+"New maritime empires, joint-stock companies and mercantilism made Europe a much bigger player in world trade.",
+"New social hierarchies (the casta system) and new elites (merchants, creoles) emerged.",
+"Christianity spread to the Americas and the Philippines."]],
+["Major continuities",[
+"Land-based empires (Ottoman, Mughal, Qing) were still the world's strongest states, and China and India still led the world in manufacturing.",
+"Most people were still peasant farmers, and coerced labor such as serfdom and slavery continued in many forms.",
+"Religion still legitimized rulers.",
+"Older regional trade networks (the Indian Ocean, the trans-Saharan routes and the overland Asian routes) kept operating alongside the new ones.",
+"Patriarchy continued nearly everywhere."]],
+["Thesis models for change over time",[
+"“From 1450 to 1750, global trade changed dramatically as American silver linked Europe, the Americas and Asia; however, Asian empires continued to control the terms of trade within their own regions.”",
+"“Labor systems changed as plantation chattel slavery expanded in the Americas, but coerced labor itself continued, as Russian serfdom and the Spanish adaptation of the Inca mit'a show.”"]]],
+terms:[
+["Continuity and change over time","Explaining what stayed the same and what changed, and why."],
+["Global economy","Worldwide trade network linking all inhabited continents."]],
+tip:"Change-over-time essays need both sides: describe a change and a continuity, and explain the reasons for each. Show complexity by noting where change was regional, for example large in the Americas but limited in East Asia.",
+con:"Measure this period against the networks of 1200 to 1450 (2.7) and the land empires (3.4), then look ahead to Units 5 and 6, when industrialization shifts power toward Europe."}
+]});
+try{
+const $=id=>document.getElementById(id);
+const app=$('app'),cv=$('cv'),g2=cv.getContext('2d'),world=$('world'),hdr=$('hdr'),dock=$('dock'),panel=$('panel'),ph=$('ph'),pb=$('pb'),pc=$('pc'),grab=$('grab'),qIn=$('q'),clr=$('clr'),res=$('res'),hint=$('hint'),about=$('about'),prog=$('prog');
+const mqRM=matchMedia('(prefers-reduced-motion: reduce)'),mqWide=matchMedia('(min-width: 860px)'),mqFine=matchMedia('(hover: hover) and (pointer: fine)'),mqDark=matchMedia('(prefers-color-scheme: dark)');
+let RM=mqRM.matches;
+const svg=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const IC={x:'<path d="M18 6 6 18M6 6l12 12"/>',cl:'<path d="m15 18-6-6 6-6"/>',cr:'<path d="m9 18 6-6-6-6"/>',ck:'<path d="M20 6 9 17l-5-5"/>',al:'<path d="m12 19-7-7 7-7M19 12H5"/>',ar:'<path d="M5 12h14m-7-7 7 7-7 7"/>',up:'<path d="m18 15-6-6-6 6"/>'};
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const plain=s=>s.replace(/<[^>]+>/g,'');
+
+/* data index */
+const TOP={},ORDER=[];
+U.forEach(u=>u.topics.forEach((t,i)=>{t.u=u;t.i=i;TOP[t.id]=t;ORDER.push(t.id)}));
+ORDER.forEach(id=>{const t=TOP[id];t.rel=[...new Set(t.con.match(/\b[1-4]\.[1-8]\b/g)||[])].filter(x=>x!==id&&TOP[x]);t.ix=plain([t.id,t.t,t.s,t.sum,t.tip,t.con].concat(...t.sec.map(s=>[s[0]].concat(s[1])),...t.terms).join(' ')).toLowerCase()});
+const KEY='apwh-web-reviewed';let done=new Set();
+try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(v))done=new Set(v.filter(id=>TOP[id]))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}};
+
+/* nodes */
+const N=[],K={};
+function mk(key,type,html,label,extra){
+ const el=document.createElement(type==='per'?'div':'button');
+ if(type==='per')el.setAttribute('aria-hidden','true');else{el.type='button';el.setAttribute('aria-label',label)}
+ el.className='nd nd-'+type;el.innerHTML=html;el.dataset.k=key;world.appendChild(el);
+ const n=Object.assign({spawn:0,key,type,el,x:0,y:0,vx:0,vy:0,tx:0,ty:0,s:0,vs:0,ts:0,o:0,to:0,delay:0,hold:null,exit:false,drag:false,hov:false,press:false,cr:20,fx:0,fy:0,err:0,sts:0,hid:null,ltr:'',lop:'',ctx:false,sat:false,hot:false,par:null},extra);
+ N.push(n);K[key]=n;return n;
+}
+const hub=mk('hub','hub','<span class="ov"><span class="nd-t">Units<br>1 to 4</span><span class="nd-m">26 topics</span></span><span class="rl"><span class="nd-t">All<br>units</span></span>','Show all four units');
+const P=[mk('p1','per','<span class="nd-l">Period 1</span><span class="nd-m">1200 to 1450</span>'),mk('p2','per','<span class="nd-l">Period 2</span><span class="nd-m">1450 to 1750</span>')];
+const UN=U.map(u=>mk('u'+u.n,'unit','<span class="nd-n">'+u.n+'</span><span class="nd-l">'+(u.n===4?'Transoceanic Inter&shy;connections':u.t)+'</span><span class="nd-m">'+u.w+'</span>','Unit '+u.n+': '+u.t,{u}));
+P.forEach(p=>p.par=hub);UN.forEach((n,i)=>n.par=P[i<2?0:1]);
+const TN=ORDER.map(id=>{const t=TOP[id];return mk(id,'topic','<span class="nd-n">'+t.id+'</span><span class="nd-l">'+t.s+'</span><span class="ck">'+svg(IC.ck)+'</span>','Topic '+t.id+': '+t.t,{t,par:K['u'+t.u.n]})});
+const LT=[[hub,P[0]],[hub,P[1]],[P[0],UN[0]],[P[0],UN[1]],[P[1],UN[2]],[P[1],UN[3]]].concat(TN.map(n=>[n.par,n]));
+const LS=[];U.forEach(u=>{const ts=u.topics.map(t=>K[t.id]),c=K['u'+u.n];ts.forEach((a,i)=>LS.push([a,ts[(i+1)%ts.length],c]))});
+
+/* state and metrics */
+const S={focus:null,topic:null,sheet:false,q:''};
+const TIERS={s:{t:44,u:56,h:50},m:{t:46,u:62,h:54},l:{t:50,u:68,h:58},x:{t:54,u:76,h:64}};
+let QL=0,ema=16.7,slow=0,fast=0,lenis=null,cta=null,ctaBox=null,gridMode=false,W=0,H=0,dpr=1,wide=false,fine=false,R=TIERS.s,PW=0,hdrB=0,dockT=0,sats=[],INK='6,43,138';
+const web={x:0,y:0,vx:0,vy:0,r:0,vr:0,tx:0,ty:0,tr:0};
+function readInk(){const p=document.createElement('i');p.style.color='var(--ink)';app.appendChild(p);const m=getComputedStyle(p).color.match(/[\d.]+/g)||[];p.remove();if(m.length>=3)INK=m.slice(0,3).join(',')}
+function measure(){
+ W=app.clientWidth;H=app.clientHeight;wide=mqWide.matches;fine=mqFine.matches;
+ const s=Math.min(W,H*1.2),tier=s<600?'s':s<900?'m':s<1150?'l':'x';R=TIERS[tier];app.dataset.tier=tier;
+ const st=app.style;st.setProperty('--rt',R.t+'px');st.setProperty('--ru',R.u+'px');st.setProperty('--rh',R.h+'px');
+ PW=wide?Math.round(clamp(W*.34,380,480)):0;st.setProperty('--pw',PW+'px');
+ dpr=Math.min(window.devicePixelRatio||1,QL>=1?1:2)*(QL>=2?.75:1);if(W*H*dpr*dpr>9e6)dpr=Math.sqrt(9e6/(W*H));
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ hint.textContent=(fine?'Click':'Tap')+' a unit to spread its topics. Drag any bubble'+(fine?' to tug the web.':'.');
+ ctaBox=null;hdrB=hdr.getBoundingClientRect().bottom;dockT=dock.getBoundingClientRect().top;
+ hub.cr=R.h;UN.forEach(n=>n.cr=R.u);TN.forEach(n=>n.cr=R.t);P.forEach(p=>p.cr=Math.max(p.el.offsetWidth,p.el.offsetHeight)/2);
+}
+function area(){
+ const pan=wide&&!!S.focus,x0=12,x1=(pan?W-PW:W)-12,y0=hdrB+4,y1=pan?H-12:dockT-2;
+ return {x:x0,y:y0,w:x1-x0,h:y1-y0,cx:(x0+x1)/2,cy:(y0+y1)/2};
+}
+const tgt=(n,x,y,s,o)=>{n.tx=x;n.ty=y;n.ts=s;n.to=o};
+
+/* layout: where every bubble wants to be */
+function layout(){
+ const A=area(),f=S.focus;
+ N.forEach(n=>{n.ctx=false;n.sat=false});sats=[];
+ if(!f){
+  const land=A.w>A.h*1.05;let pos;
+  if(land){const dP=Math.min(A.w*.2,240),dX=Math.min(A.w*.37,430),dY=Math.min(A.h*.27,200);pos=[[-dP,0],[dP,0],[-dX,-dY],[-dX,dY],[dX,-dY],[dX,dY]]}
+  else{const dP=Math.min(A.h*.19,180),dX=Math.min(A.w*.25,190),dY=Math.min(A.h*.35,300);pos=[[0,-dP],[0,dP],[-dX,-dY],[dX,-dY],[-dX,dY],[dX,dY]]}
+  tgt(hub,A.cx,A.cy,1,1);
+  P.forEach((p,i)=>tgt(p,A.cx+pos[i][0],A.cy+pos[i][1],1,1));
+  const m=R.u+12;
+  UN.forEach((n,i)=>tgt(n,clamp(A.cx+pos[2+i][0],A.x+m,A.x+A.w-m),clamp(A.cy+pos[2+i][1],A.y+m,A.y+A.h-m),1,1));
+  TN.forEach(n=>tgt(n,n.par.tx,n.par.ty,.45,0));gridMode=false;
+  web.tx=A.cx;web.ty=A.cy;web.tr=R.u*1.55;
+  return;
+ }
+ const fu=K['u'+f.n],n=f.topics.length,rail=[hub].concat(UN.filter(x=>x!==fu)),side=A.w>A.h*1.35;
+ if(wide&&S.topic)sats=TOP[S.topic].rel.filter(id=>TOP[id].u!==f);
+ const satBand=sats.length?R.t*1.32+16:0;
+ const sp=Math.min(side?130:160,((side?A.h:A.w)-8)/rail.length),q=Math.min(1,(sp-10)/(R.h*2*.78)),hs=.78*q,us=.58*q;
+ const band=Math.max(R.h*2*hs,R.u*2*us)+14;
+ let ring;
+ if(!side){const y=A.y+band/2;rail.forEach((c,i)=>tgt(c,A.cx+(i-(rail.length-1)/2)*sp,y,c===hub?hs:us,1));const top=A.y+band+6+satBand;ring={x:A.x,y:top,w:A.w,h:A.y+A.h-top}}
+ else{const x=A.x+band/2;rail.forEach((c,i)=>tgt(c,x,A.cy+(i-(rail.length-1)/2)*sp,c===hub?hs:us,1));const left=A.x+band+6+satBand;ring={x:left,y:A.y,w:A.x+A.w-left,h:A.h}}
+ rail.forEach(c=>c.ctx=true);
+ const gr=R.t>44?40:24,gc=R.t>44?24:14,minRR=Math.max(R.u+R.t+gr,n*(2*R.t+gc)/(2*Math.PI)),room=Math.min(ring.w,ring.h)/2-R.t-14;
+ const cx=ring.x+ring.w/2,cy=ring.y+ring.h/2,RR=Math.max(minRR,Math.min(room,minRR*1.35));
+ const kRing=Math.min(1,(Math.min(ring.w,ring.h)/2-6)/(RR+R.t));
+ let grid=null;
+ if(kRing<.9&&ring.w>ring.h*1.6){const cell=2*R.t+14,rows=Math.max(1,Math.min(3,Math.floor((ring.h-8)/cell))),cols=Math.ceil(n/rows),k=Math.min(1,(ring.w-8)/(2*R.u+48+cols*cell+cell/2),(ring.h-4)/(rows*cell));if(k>kRing)grid={rows,k}}
+ gridMode=!!grid;
+ if(!grid){
+  const k=kRing;tgt(fu,cx,cy,Math.max(k,.8),1);
+  f.topics.forEach((t,i)=>{const a=-Math.PI/2+(i+.5)*2*Math.PI/n;tgt(K[t.id],cx+RR*k*Math.cos(a),cy+RR*k*Math.sin(a),k,1)});
+  web.tr=R.t*1.45*k;
+ }else{
+  const k=grid.k,rows=grid.rows,cols=Math.ceil(n/rows),cell=(2*R.t+14)*k,gw=(2*R.u+48)*k+cols*cell+cell/2,ux=cx-gw/2+R.u*k,gx=ux+R.u*k+48*k+cell/2;
+  tgt(fu,ux,cy,Math.max(k,.8),1);
+  f.topics.forEach((t,i)=>{const r=i%rows,c=Math.floor(i/rows);tgt(K[t.id],gx+c*cell+(r%2?cell/2:0),cy+(r-(rows-1)/2)*cell,k,1)});
+  web.tr=R.t*1.45*k;
+ }
+ web.tx=fu.tx;web.ty=fu.ty;
+ P.forEach((p,j)=>{const a=UN[j*2],b=UN[j*2+1];tgt(p,(hub.tx*2+a.tx+b.tx)/4,(hub.ty*2+a.ty+b.ty)/4,.2,1);p.ctx=true});
+ TN.forEach(m=>{if(m.t.u!==f)tgt(m,m.par.tx,m.par.ty,.45,0)});
+ const byU={};sats.forEach(id=>(byU[TOP[id].u.n]=byU[TOP[id].u.n]||[]).push(id));
+ Object.keys(byU).forEach(un=>{const ids=byU[un],c=K['u'+un],d=R.u*us+R.t*.66+12,gap=R.t*1.32+8;
+  ids.forEach((id,j)=>{const m=K[id],o=(j-(ids.length-1)/2)*gap;if(side)tgt(m,c.tx+d,c.ty+o,.66,1);else tgt(m,c.tx+o,c.ty+d,.66,1);m.sat=true})});
+}
+
+/* spring physics */
+const KP=230,CP=27,KE=560,CE=47,KS=360,CS=27,KL=26;
+let mouse=null,drag=null,suppressUntil=0;
+function step(h){
+ for(const n of N){n.fx=0;n.fy=0}
+ for(const [a,b] of LT){if(a.o<.05||b.o<.05||a.delay>0||b.delay>0)continue;const ex=(b.x-a.x)-(b.tx-a.tx),ey=(b.y-a.y)-(b.ty-a.ty),k=(a.drag||b.drag)?120:KL;b.fx-=ex*k;b.fy-=ey*k;a.fx+=ex*k*.3;a.fy+=ey*k*.3}
+ const vis=[];for(const n of N)if(n.o>.3&&n.s>.2&&n.delay<=0&&n.spawn<=0&&!n.exit&&!(n.type==='per'&&n.ctx))vis.push(n);
+ for(let i=0;i<vis.length;i++){const a=vis[i];for(let j=i+1;j<vis.length;j++){const b=vis[j],dx=b.x-a.x,dy=b.y-a.y,md=a.cr*a.s+b.cr*b.s+6,d2=dx*dx+dy*dy;if(d2<md*md){const d=Math.sqrt(d2)||.01,p=(md-d)*900/d;if(!a.drag){a.fx-=dx*p;a.fy-=dy*p}if(!b.drag){b.fx+=dx*p;b.fy+=dy*p}}}}
+ for(const n of N){
+  if(n.delay>0){n.delay-=h;if(n.hold){n.x=n.hold.x;n.y=n.hold.y}if(n.delay<=0)n.spawn=.45;continue}
+  if(n.spawn>0)n.spawn-=h;
+  let tx=n.tx,ty=n.ty;
+  if(mouse&&QL<3&&!drag&&n.o>.5&&n.type!=='per'){const dx=mouse.x-n.x,dy=mouse.y-n.y,d=Math.hypot(dx,dy);if(d<180&&d>1){const f=(1-d/180)*8/d;tx+=dx*f;ty+=dy*f}}
+  if(!n.drag){const k=n.exit?KE:KP,c=n.exit?CE:CP;n.vx+=((tx-n.x)*k-n.vx*c+n.fx)*h;n.vy+=((ty-n.y)*k-n.vy*c+n.fy)*h;n.x+=n.vx*h;n.y+=n.vy*h}
+  n.err=n.drag?0:Math.abs(tx-n.x)+Math.abs(ty-n.y);
+  const ts=n.ts*(n.press?.94:1)*(n.hov&&!n.drag?1.04:1)*(n.drag?1.07:1);n.sts=ts;
+  const ks=n.exit?KE:KS,cs=n.exit?CE:CS;n.vs+=((ts-n.s)*ks-n.vs*cs)*h;n.s+=n.vs*h;if(n.s<0){n.s=0;if(n.vs<0)n.vs=0}
+  n.o+=(n.to-n.o)*(1-Math.exp(-h*(n.to<n.o?24:13)));
+  if(n.exit&&n.to===0&&n.o<.03)n.exit=false;
+ }
+ web.vx+=((web.tx-web.x)*KP-web.vx*CP)*h;web.vy+=((web.ty-web.y)*KP-web.vy*CP)*h;web.vr+=((web.tr-web.r)*KS-web.vr*CS)*h;
+ web.x+=web.vx*h;web.y+=web.vy*h;web.r+=web.vr*h;
+}
+function snap(){for(const n of N){if(n.drag)continue;n.delay=0;n.x=n.tx;n.y=n.ty;n.vx=n.vy=0;n.s=n.ts;n.vs=0;n.o=n.to;n.exit=false;n.err=0;n.sts=n.ts}web.x=web.tx;web.y=web.ty;web.r=web.tr}
+let quiet=0;
+function settled(){
+ let ok=!drag;
+ if(ok)for(const n of N)if(n.delay>0||n.vx*n.vx+n.vy*n.vy>4||Math.abs(n.vs)>.006||Math.abs(n.sts-n.s)>.004||Math.abs(n.to-n.o)>.006||(n.err>.5&&n.spawn>0)){ok=false;break}
+ if(ok)ok=Math.hypot(web.vx,web.vy)<2&&Math.abs(web.vr)<1;
+ quiet=ok?quiet+1:0;
+ if(quiet<8)return false;
+ quiet=0;return true;
+}
+
+/* drawing: nodes are transformed, threads are painted on one canvas */
+function render(){
+ for(const n of N){
+  const hid=n.o<.02;
+  if(hid!==n.hid){n.hid=hid;n.el.classList.toggle('off',hid);if(n.type!=='per'){n.el.tabIndex=hid?-1:0;if(hid)n.el.setAttribute('aria-hidden','true');else n.el.removeAttribute('aria-hidden')}}
+  if(hid)continue;
+  const tr='translate3d('+n.x.toFixed(1)+'px,'+n.y.toFixed(1)+'px,0) translate(-50%,-50%) scale('+n.s.toFixed(3)+')';
+  if(tr!==n.ltr){n.el.style.transform=tr;n.ltr=tr}
+  const op=n.o>.994?'1':n.o.toFixed(3);if(op!==n.lop){n.el.style.opacity=op;n.lop=op}
+ }
+ draw();
+}
+function curve(a,b,bend){const dx=b.x-a.x,dy=b.y-a.y;g2.beginPath();g2.moveTo(a.x,a.y);g2.quadraticCurveTo((a.x+b.x)/2-dy*bend,(a.y+b.y)/2+dx*bend,b.x,b.y);g2.stroke()}
+function draw(){
+ const g=g2;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+ const wr=web.r;
+ if(wr>2&&QL<2){
+  g.lineWidth=1;g.strokeStyle='rgba('+INK+',.075)';g.beginPath();for(let i=1;i<=7;i++){g.moveTo(web.x+wr*i,web.y);g.arc(web.x,web.y,wr*i,0,6.2832)}g.stroke();
+  g.strokeStyle='rgba('+INK+',.05)';g.beginPath();for(let i=0;i<12;i++){const a=i*.5236+.2,c=Math.cos(a),s=Math.sin(a);g.moveTo(web.x+c*wr*.7,web.y+s*wr*.7);g.lineTo(web.x+c*wr*7.4,web.y+s*wr*7.4)}g.stroke();
+ }
+ g.lineWidth=1;
+ if(QL<2)for(const [a,b,c] of LS){if(a.hid||b.hid)continue;const al=Math.min(a.o,b.o)*.24;if(al<.01)continue;const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,ox=mx-c.x,oy=my-c.y,ol=Math.hypot(ox,oy)||1,bd=Math.hypot(b.x-a.x,b.y-a.y)*.14;g.strokeStyle='rgba('+INK+','+al.toFixed(3)+')';g.beginPath();g.moveTo(a.x,a.y);g.quadraticCurveTo(mx+ox/ol*bd,my+oy/ol*bd,b.x,b.y);g.stroke()}
+ const fu=S.focus?K['u'+S.focus.n]:null;
+ for(let i=0;i<LT.length;i++){const a=LT[i][0],b=LT[i][1];if(a.hid||b.hid)continue;const al=Math.min(a.o,b.o);if(al<.01)continue;const h=(a.hot&&b.hot)||(a===fu&&!gridMode);g.lineWidth=h?1.7:1.15;g.strokeStyle='rgba('+INK+','+(al*(h?.6:a===fu?.4:.32)).toFixed(3)+')';curve(a,b,(i%2?1:-1)*.07)}
+ if(S.topic){const s=K[S.topic];g.setLineDash([5,6]);g.lineWidth=1.5;for(const id of TOP[S.topic].rel){const m=K[id];if(m.hid||s.hid)continue;const al=Math.min(s.o,m.o)*.85;if(al<.02)continue;g.strokeStyle='rgba('+INK+','+al.toFixed(3)+')';curve(s,m,.16)}g.setLineDash([])}
+}
+
+/* the loop sleeps when everything is at rest */
+let running=false,last=0;
+function kick(){quiet=0;if(running)return;running=true;last=performance.now();requestAnimationFrame(tick)}
+function tick(now){
+ const t0=performance.now(),dms=now-last,dt=clamp(dms/1000,0,.05);last=now;adapt(dms);
+ if(RM){snap();render();if(drag){requestAnimationFrame(tick)}else running=false;return}
+ const n=Math.max(1,Math.ceil(dt*120)),h=dt/n;for(let i=0;i<n;i++)step(h);
+ render();
+ if(window.__DEBUG)(window.__F||(window.__F=[])).push([now,performance.now()-t0]);
+ if(settled()){running=false;return}
+ requestAnimationFrame(tick);
+}
+
+function adapt(ms){
+ if(!(ms>4&&ms<250))return;ema+=(ms-ema)*.08;
+ if(ema>21){fast=0;if(++slow>40&&QL<3){QL++;slow=0;setQ()}}
+ else if(ema<17.6){slow=0;if(++fast>360&&QL>0){QL--;fast=0;setQ()}}
+}
+function setQ(){document.documentElement.dataset.q=QL;measure();kick()}
+document.addEventListener('visibilitychange',()=>{last=performance.now();ema=16.7;slow=fast=0});
+
+/* navigation */
+function classes(){
+ const fu=S.focus?K['u'+S.focus.n]:null;
+ for(const n of N){n.el.classList.toggle('ctx',n.ctx);n.el.classList.toggle('sat',n.sat);n.hot=false}
+ if(fu){hub.hot=true;fu.hot=true;fu.par.hot=true}
+ UN.forEach(n=>{const u=n.u,k=u.topics.filter(t=>done.has(t.id)).length,f=S.focus===u;n.el.classList.toggle('focus',f);n.el.setAttribute('aria-expanded',f?'true':'false');n.el.style.setProperty('--p',Math.round(k/u.topics.length*100));n.el.setAttribute('aria-label','Unit '+u.n+': '+u.t+'. '+k+' of '+u.topics.length+' topics reviewed')});
+ TN.forEach(n=>{const s=S.topic===n.key;n.el.classList.toggle('sel',s);n.el.classList.toggle('done',done.has(n.key));n.el.setAttribute('aria-pressed',s?'true':'false')});
+ app.classList.toggle('pan',wide&&!!S.focus);
+}
+function pop(el){el.classList.remove('pop');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('pop')))}
+function go(nx,kb){
+ const pf=S.focus,pt=S.topic;
+ Object.assign(S,nx);
+ if(S.topic)S.focus=TOP[S.topic].u;
+ if(!S.focus){S.topic=null;S.sheet=false}
+ if(S.focus!==pf){
+  if(pf)pf.topics.forEach(t=>{const m=K[t.id];m.exit=true;m.delay=0;m.hold=null});
+  if(S.focus){const u=K['u'+S.focus.n];S.focus.topics.forEach((t,i)=>{const m=K[t.id];m.exit=false;if(m.o<.05||m.s<.05){m.x=u.x;m.y=u.y;m.vx=m.vy=0;m.s=.45;m.vs=0;m.o=0;m.delay=.06+i*.035;m.hold=u}})}
+ }
+ const before=new Set(sats);
+ layout();
+ sats.forEach((id,j)=>{const m=K[id];m.exit=false;if(!before.has(id)&&(m.o<.05||m.s<.05)){const u=m.par;m.x=u.x;m.y=u.y;m.vx=m.vy=0;m.s=.45;m.vs=0;m.o=0;m.delay=.16+j*.05;m.hold=u}});
+ before.forEach(id=>{if(!sats.includes(id)&&TOP[id].u!==S.focus){K[id].exit=true;K[id].delay=0}});
+ classes();
+ const key=S.topic?'t'+S.topic:S.focus?'u'+S.focus.n:'';
+ renderPanel(key!==panel.dataset.key?'nav':'state');
+ dockUI();setHash();kick();if(C.live)requestAnimationFrame(curRefresh);
+ if(kb&&panelOpen()){const h=pb.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+}
+function activate(n,kb){
+ if(n.type==='hub'){if(!S.focus)burst();else go({focus:null,topic:null,sheet:false});return}
+ if(n.type==='unit'){if(S.focus===n.u&&!S.topic)go({focus:null,topic:null,sheet:false});else go({focus:n.u,topic:null,sheet:false},kb);return}
+ const t=n.t;if(wide&&S.topic===t.id){go({topic:null});return}
+ go({topic:t.id,sheet:!wide},kb);
+}
+function burst(){if(RM)return;for(const n of N){if(n===hub||n.o<.5)continue;const dx=n.x-hub.x,dy=n.y-hub.y,d=Math.hypot(dx,dy)||1;n.vx+=dx/d*560;n.vy+=dy/d*560}hub.vs-=1.4;kick()}
+
+/* panel */
+const tb=(act,label,aria)=>'<button class="tb" type="button" data-act="'+act+'" aria-label="'+(aria||label)+'">'+svg(IC.cl)+'<span>'+label+'</span></button>';
+const ib=(act,ic,label,dis)=>'<button class="ib" type="button" data-act="'+act+'" aria-label="'+label+'"'+(dis?' disabled':'')+'>'+svg(ic)+'</button>';
+const hl=h=>{if(!S.q)return h;const re=new RegExp('('+reEsc(S.q)+')','gi');return h.split(/(<[^>]+>)/).map(p=>p.charAt(0)==='<'?p:p.replace(re,'<mark>$1</mark>')).join('')};
+function unitView(u){
+ const k=u.topics.filter(t=>done.has(t.id)).length;let i=0;const I=()=>' style="--i:'+(i++)+'"';
+ const bar=wide?tb('all','All units','Back to all units')+'<span class="sp"></span>':'<span class="pt">Unit '+u.n+' of 4</span><span class="sp"></span>'+ib('close',IC.x,'Close');
+ const body='<h2'+I()+'>'+hl(u.t)+'</h2><p class="meta"'+I()+'><span>Unit '+u.n+', '+u.y+'</span><span><b>'+u.w+'</b> of the exam</span><span>'+u.topics.length+' topics</span><span>'+k+' reviewed</span></p><p class="lead"'+I()+'>'+hl(u.idea)+'</p><p'+I()+'>'+hl(u.why)+'</p><h3'+I()+'>Topics</h3><ol class="tl"'+I()+'>'+u.topics.map(t=>'<li><button type="button" data-go="'+t.id+'"'+(done.has(t.id)?' class="dn"':'')+'><span class="n">'+t.id+'</span><span class="t">'+hl(t.t)+'</span>'+svg(done.has(t.id)?IC.ck:IC.cr)+'</button></li>').join('')+'</ol><h3'+I()+'>Key dates</h3><ol class="dates"'+I()+'>'+u.dates.map(d=>'<li><b>'+d[0]+'</b><span>'+hl(d[1])+'</span></li>').join('')+'</ol><h3'+I()+'>How this unit gets tested</h3><ul'+I()+'>'+u.angles.map(a=>'<li>'+hl(a)+'</li>').join('')+'</ul>';
+ return {bar,body};
+}
+function topicView(t){
+ const u=t.u,idx=ORDER.indexOf(t.id),d=done.has(t.id);let i=0;const I=()=>' style="--i:'+(i++)+'"';
+ const bar=tb('unit','Unit '+u.n,'Back to Unit '+u.n+' overview')+'<span class="sp"></span><span class="pt">'+(t.i+1)+' of '+u.topics.length+'</span>'+ib('prev',IC.al,'Previous topic',idx===0)+ib('next',IC.ar,'Next topic',idx===ORDER.length-1)+(wide?'':ib('close',IC.x,'Close'));
+ const body='<h2'+I()+'>'+hl(t.t)+'</h2><p class="meta"'+I()+'><span>Topic '+t.id+'</span><span>Unit '+u.n+': '+u.t+'</span></p><p class="themes"'+I()+'><b>AP themes:</b> '+t.th.map(c=>TH[c]).join(', ')+'</p><p class="lead"'+I()+'>'+hl(t.sum)+'</p><button class="cta" type="button" data-act="rev" aria-pressed="'+d+'"'+I()+'>'+(d?svg(IC.ck)+'Reviewed':'Mark as reviewed')+'</button>'+t.sec.map(s=>'<section'+I()+'><h3>'+hl(s[0])+'</h3><ul>'+s[1].map(x=>'<li>'+hl(x)+'</li>').join('')+'</ul></section>').join('')+'<h3'+I()+'>Key terms</h3><dl class="terms"'+I()+'>'+t.terms.map(k=>'<div><dt>'+hl(k[0])+'</dt><dd>'+hl(k[1])+'</dd></div>').join('')+'</dl><div class="tip"'+I()+'><h3>Exam tip</h3><p>'+hl(t.tip)+'</p></div><div class="con"'+I()+'><h3>Connections</h3><p>'+hl(t.con)+'</p>'+(t.rel.length?'<div class="rel">'+t.rel.map(id=>'<button type="button" data-go="'+id+'"><b>'+id+'</b><span>'+TOP[id].t+'</span></button>').join('')+'</div>':'')+'</div>';
+ return {bar,body};
+}
+function panelOpen(){return wide?!!S.focus:!!(S.sheet&&S.focus)}
+function renderPanel(mode){
+ const open=panelOpen();
+ panel.classList.toggle('open',open);panel.setAttribute('aria-hidden',open?'false':'true');panel.inert=!open;world.inert=!wide&&open;
+ if(!open)return;
+ const key=S.topic?'t'+S.topic:'u'+S.focus.n;
+ if(mode==='state'&&key===panel.dataset.key)return;
+ const keep=mode==='q'?pb.scrollTop:0;panel.dataset.key=key;
+ const v=S.topic?topicView(TOP[S.topic]):unitView(S.focus);
+ ph.innerHTML=v.bar;pc.classList.toggle('still',mode!=='nav');pc.innerHTML=v.body;if(lenis&&mode!=='q')lenis.scrollTo(0,{immediate:true,force:true});else pb.scrollTop=keep;cta=pc.querySelector('.cta');ctaBox=null;
+}
+function toggleDone(id,btn){
+ if(done.has(id))done.delete(id);else done.add(id);save();classes();dockUI();
+ const d=done.has(id);if(btn){btn.setAttribute('aria-pressed',d?'true':'false');btn.innerHTML=d?svg(IC.ck)+'Reviewed':'Mark as reviewed'}
+ if(d)pop(K[id].el);kick();
+}
+function dockUI(){
+ if(S.focus){const u=S.focus,k=u.topics.filter(t=>done.has(t.id)).length;countTo(k,u.topics.length);hint.hidden=true;about.hidden=wide;about.innerHTML=(S.topic?'Open topic '+S.topic:'About Unit '+u.n)+svg(IC.up)}
+ else{countTo(done.size,ORDER.length);hint.hidden=false;about.hidden=true}
+}
+function setHash(){const h=S.topic?'topic-'+S.topic.replace('.','-'):S.focus?'unit-'+S.focus.n:'';try{history.replaceState(null,'',h?'#'+h:location.href.split('#')[0])}catch(e){}}
+function fromHash(){const m=location.hash.match(/^#(topic|unit)-(\d)(?:-(\d))?$/);if(!m)return null;if(m[1]==='topic'&&TOP[m[2]+'.'+m[3]])return{topic:m[2]+'.'+m[3],sheet:false};const u=U.find(x=>x.n===+m[2]);return u&&m[1]==='unit'?{focus:u}:null}
+
+/* input */
+world.addEventListener('pointerdown',e=>{
+ if(e.button>0)return;const el=e.target.closest('.nd');if(!el||el.classList.contains('off'))return;const n=K[el.dataset.k];if(!n||n.type==='per')return;
+ drag={n,id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:n.x-e.clientX,oy:n.y-e.clientY,moved:false,h:[[e.clientX,e.clientY,e.timeStamp]]};
+ n.press=true;try{el.setPointerCapture(e.pointerId)}catch(_){}kick();
+});
+world.addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+ if(!drag.moved&&dx*dx+dy*dy>64){drag.moved=true;drag.n.drag=true;drag.n.press=false;app.classList.add('dragging')}
+ if(drag.moved){const n=drag.n;n.x=e.clientX+drag.ox;n.y=e.clientY+drag.oy;n.vx=n.vy=0;drag.h.push([e.clientX,e.clientY,e.timeStamp]);if(drag.h.length>5)drag.h.shift();kick()}
+});
+function endDrag(e){
+ if(!drag||e.pointerId!==drag.id)return;const n=drag.n;n.press=false;
+ if(drag.moved){suppressUntil=performance.now()+400;n.drag=false;app.classList.remove('dragging');const a=drag.h[0],b=drag.h[drag.h.length-1],dt=Math.max(16,b[2]-a[2]);if(e.timeStamp-b[2]<90){n.vx=clamp((b[0]-a[0])/dt*1000,-2600,2600);n.vy=clamp((b[1]-a[1])/dt*1000,-2600,2600)}}
+ drag=null;kick();
+}
+world.addEventListener('pointerup',endDrag);world.addEventListener('pointercancel',endDrag);
+world.addEventListener('click',e=>{const el=e.target.closest('.nd');if(!el)return;if(performance.now()<suppressUntil){e.preventDefault();return}const n=K[el.dataset.k];if(n&&n.type!=='per')activate(n,e.detail===0)});
+world.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('.nd');if(!el)return;const n=K[el.dataset.k];if(n&&n.type!=='per'&&!n.hov){n.hov=true;kick()}});
+world.addEventListener('pointerout',e=>{const el=e.target.closest('.nd');if(!el||el.contains(e.relatedTarget))return;const n=K[el.dataset.k];if(n&&n.hov){n.hov=false;kick()}});
+app.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(e.target.closest('.panel,.hdr,.dock')){if(mouse){mouse=null;kick()}return}mouse={x:e.clientX,y:e.clientY};kick()});
+app.addEventListener('pointerleave',()=>{mouse=null;kick()});
+panel.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){go({topic:g.dataset.go,sheet:true});return}
+ const a=e.target.closest('[data-act]');if(!a||a.disabled)return;const act=a.dataset.act;
+ if(act==='all')go({focus:null});
+ else if(act==='unit')go({topic:null,sheet:true});
+ else if(act==='close')go(wide?(S.topic?{topic:null}:{focus:null}):{sheet:false});
+ else if(act==='prev'||act==='next'){const i=ORDER.indexOf(S.topic)+(act==='next'?1:-1);if(ORDER[i])go({topic:ORDER[i],sheet:true})}
+ else if(act==='rev')toggleDone(S.topic,a);
+});
+about.addEventListener('click',()=>go({sheet:true}));
+let sd=null;
+function sdDown(e){if(wide||e.button>0||e.target.closest('button'))return;sd={y:e.clientY,t:e.timeStamp,dy:0,id:e.pointerId};try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}panel.style.transition='none'}
+function sdMove(e){if(!sd||e.pointerId!==sd.id)return;sd.dy=Math.max(0,e.clientY-sd.y);panel.style.transform='translate3d(0,'+sd.dy+'px,0)'}
+function sdUp(e){if(!sd||e.pointerId!==sd.id)return;const v=sd.dy/Math.max(1,e.timeStamp-sd.t);panel.style.transition='';panel.style.transform='';if(sd.dy>110||(v>.11&&sd.dy>24))go({sheet:false});sd=null}
+[grab,ph].forEach(el=>{el.addEventListener('pointerdown',sdDown);el.addEventListener('pointermove',sdMove);el.addEventListener('pointerup',sdUp);el.addEventListener('pointercancel',sdUp)});
+let qt=0,act=-1;
+function runQ(){
+ const s=qIn.value.trim();S.q=s.length>1?s:'';const ql=S.q.toLowerCase(),hits=ql?ORDER.filter(id=>TOP[id].ix.includes(ql)):[];
+ TN.forEach(n=>n.el.classList.toggle('hit',!!ql&&hits.includes(n.key)));
+ UN.forEach(n=>n.el.classList.toggle('hit',!!ql&&n.u.topics.some(t=>hits.includes(t.id))));
+ act=-1;qIn.removeAttribute('aria-activedescendant');
+ if(!ql){res.hidden=true;qIn.setAttribute('aria-expanded','false')}
+ else{res.innerHTML=hits.length?hits.slice(0,12).map((id,i)=>'<li role="option" id="opt'+i+'"><button type="button" tabindex="-1" data-go="'+id+'"><span class="rn">'+id+'</span><span class="rt">'+hl(TOP[id].t)+'</span><span class="ru">Unit '+TOP[id].u.n+': '+TOP[id].u.t+'</span></button></li>').join('')+(hits.length>12?'<li class="more">'+(hits.length-12)+' more topics match. Keep typing to narrow the list.</li>':''):'<li class="none">No topics mention “'+esc(S.q)+'”. Try a person, place or term.</li>';res.hidden=false;qIn.setAttribute('aria-expanded','true')}
+ if(panelOpen())renderPanel('q');
+}
+function pick(id){res.hidden=true;qIn.setAttribute('aria-expanded','false');qIn.blur();go({topic:id,sheet:true})}
+qIn.addEventListener('input',()=>{clr.hidden=!qIn.value;clearTimeout(qt);qt=setTimeout(runQ,110)});
+qIn.addEventListener('focus',()=>{if(S.q){res.hidden=false;qIn.setAttribute('aria-expanded','true')}});
+qIn.addEventListener('keydown',e=>{
+ const items=[...res.querySelectorAll('[data-go]')];
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!items.length||res.hidden)return;e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;items.forEach((b,i)=>b.classList.toggle('act',i===act));qIn.setAttribute('aria-activedescendant','opt'+act);items[act].scrollIntoView({block:'nearest'})}
+ else if(e.key==='Enter'){const b=items[act>=0?act:0];if(b&&!res.hidden){e.preventDefault();pick(b.dataset.go)}}
+ else if(e.key==='Escape'){if(qIn.value){qIn.value='';clr.hidden=true;runQ()}else qIn.blur()}
+});
+res.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)pick(b.dataset.go)});
+clr.addEventListener('click',()=>{qIn.value='';clr.hidden=true;runQ();qIn.focus()});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.srch')&&!res.hidden){res.hidden=true;qIn.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.target===qIn)return;if(!wide&&S.sheet){go({sheet:false});return}if(S.topic){go({topic:null});return}if(S.focus)go({focus:null})});
+let rz=0;
+new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{const was=wide;measure();layout();classes();renderPanel(was!==wide?'nav':'state');dockUI();kick()})}).observe(app);
+new MutationObserver(()=>{readInk();kick()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
+mqDark.addEventListener('change',()=>{readInk();kick()});
+mqRM.addEventListener('change',()=>{RM=mqRM.matches;kick()});
+
+/* progress counts up */
+let pv=null,pn=0,praf=0;
+function countTo(k,n){
+ cancelAnimationFrame(praf);
+ if(pv===null||n!==pn||RM){pv=k;pn=n;prog.textContent=k+' of '+n+' reviewed';return}
+ const from=pv,t0=performance.now();pv=k;
+ const f=t=>{const p=Math.min(1,(t-t0)/420),v=Math.round(from+(k-from)*(1-Math.pow(1-p,3)));prog.textContent=v+' of '+n+' reviewed';if(p<1)praf=requestAnimationFrame(f)};
+ praf=requestAnimationFrame(f);
+}
+
+/* pointer-only polish: a dot that follows exactly, a ring that trails on a spring and names what a click will do */
+const cur=$('cur'),cdot=cur.querySelector('.cd'),cring=cur.querySelector('.cr'),clab=cur.querySelector('.cl'),root=document.documentElement;
+const C={x:-99,y:-99,rx:-99,ry:-99,vx:0,vy:0,s:1,vs:0,ts:1,lab:'',run:false,t:0,live:false};
+function nodeLabel(n){
+ if(n.type==='hub')return S.focus?'All units':'';
+ if(n.type==='unit'){if(n.ctx)return 'Unit '+n.u.n+': '+n.u.t;return S.focus===n.u&&!S.topic?'All units':'Spread'}
+ if(n.sat)return 'Go to '+n.key;
+ return S.topic===n.key&&wide?'Close':'Open';
+}
+function curMode(t){
+ if(drag&&drag.moved)return [1.2,'Drag',0];
+ if(!t||!t.closest)return [1,'',0];
+ if(t.closest('input'))return [1,'',1];
+ const el=t.closest('.nd');if(el&&!el.classList.contains('off')){const n=K[el.dataset.k];if(n&&n.type!=='per')return [1.3,nodeLabel(n),0,1]}
+ if(t.closest('button,[role=option]'))return [1.45,'',0];
+ if(t.closest('.pc p,.pc li,.pc dd,.pc dt,.pc h2,.pc h3'))return [.45,'',0];
+ return [1,'',0];
+}
+function curApply(m){C.ts=m[0];cring.classList.toggle('soft',!!m[3]);cur.classList.toggle('hide',!!m[2]);if(m[1]!==C.lab){C.lab=m[1];if(m[1])clab.textContent=m[1];clab.classList.toggle('on',!!m[1])}}
+function curRefresh(){if(!C.live)return;curApply(curMode(document.elementFromPoint(C.x,C.y)));curKick()}
+function curKick(){if(C.run)return;C.run=true;C.t=performance.now();requestAnimationFrame(curTick)}
+function curTick(now){
+ const dt=clamp((now-C.t)/1000,0,.05),n=Math.max(1,Math.ceil(dt*120)),h=dt/n;C.t=now;
+ for(let i=0;i<n;i++){C.vx+=((C.x-C.rx)*400-C.vx*30)*h;C.vy+=((C.y-C.ry)*400-C.vy*30)*h;C.rx+=C.vx*h;C.ry+=C.vy*h;C.vs+=((C.ts-C.s)*520-C.vs*40)*h;C.s+=C.vs*h}
+ cring.style.transform='translate3d('+C.rx.toFixed(1)+'px,'+C.ry.toFixed(1)+'px,0) scale('+C.s.toFixed(3)+')';
+ if(C.lab)clab.style.transform='translate3d('+(C.rx+18*C.s+6).toFixed(1)+'px,'+(C.ry+11*C.s+4).toFixed(1)+'px,0)';
+ if(Math.abs(C.x-C.rx)+Math.abs(C.y-C.ry)<.2&&Math.abs(C.vx)+Math.abs(C.vy)<2&&Math.abs(C.ts-C.s)<.002&&Math.abs(C.vs)<.01){C.run=false;return}
+ requestAnimationFrame(curTick);
+}
+function light(e){const b=e.target.closest&&e.target.closest('.tl button,.rel button,.res button');if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')}
+function magnet(e){
+ if(!cta||!cta.isConnected||!panelOpen())return;
+ if(!ctaBox){const r=cta.getBoundingClientRect(),ox=+(cta.dataset.tx||0),oy=+(cta.dataset.ty||0);ctaBox={cx:r.left+r.width/2-ox,cy:r.top+r.height/2-oy,hw:r.width/2,hh:r.height/2}}
+ const dx=e.clientX-ctaBox.cx,dy=e.clientY-ctaBox.cy,d=Math.hypot(Math.max(0,Math.abs(dx)-ctaBox.hw),Math.max(0,Math.abs(dy)-ctaBox.hh));
+ let tx=0,ty=0;if(d<80){const f=1-d/80;tx=clamp(dx*.18*f,-10,10);ty=clamp(dy*.25*f,-6,6)}
+ tx=Math.round(tx*2)/2;ty=Math.round(ty*2)/2;
+ if(tx!==+(cta.dataset.tx||0)||ty!==+(cta.dataset.ty||0)){cta.dataset.tx=tx;cta.dataset.ty=ty;cta.style.translate=tx+'px '+ty+'px'}
+}
+document.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||!mqFine.matches||RM){if(C.live){C.live=false;root.classList.remove('cc')}return}
+ if(!C.live){C.live=true;root.classList.add('cc');C.rx=e.clientX;C.ry=e.clientY}
+ C.x=e.clientX;C.y=e.clientY;cdot.style.transform='translate3d('+C.x+'px,'+C.y+'px,0)';
+ curApply(curMode(e.target));light(e);magnet(e);curKick();
+},{passive:true});
+root.addEventListener('pointerleave',()=>cur.classList.add('hide'));
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&C.live){C.live=false;root.classList.remove('cc')}},true);
+pb.addEventListener('scroll',()=>{ctaBox=null},{passive:true});
+
+/* smooth wheel scrolling in the notes panel, loaded only for mouse users, driven only while it scrolls */
+let lrOn=false,lastWheel=0;
+function lrStart(){lastWheel=performance.now();if(!lenis||lrOn)return;lrOn=true;const f=t=>{lenis.raf(t);if(lenis.isScrolling||performance.now()-lastWheel<140)requestAnimationFrame(f);else lrOn=false};requestAnimationFrame(f)}
+function initLenis(){
+ if(!mqFine.matches||RM||lenis)return;
+ const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/lenis@1.3.19/dist/lenis.min.js';sc.async=true;
+ sc.onload=()=>{try{if(window.Lenis){lenis=new window.Lenis({wrapper:pb,content:pc,lerp:.12,smoothWheel:true,syncTouch:false,autoRaf:false});pb.addEventListener('wheel',lrStart,{passive:true})}}catch(err){lenis=null}};
+ document.head.appendChild(sc);
+}
+
+/* start: the web spreads out from the centre */
+readInk();measure();panel.inert=true;
+const A0=area();N.forEach(n=>{n.x=A0.cx;n.y=A0.cy});web.x=A0.cx;web.y=A0.cy;
+layout();classes();dockUI();
+hub.s=.5;P.forEach(p=>p.s=.45);UN.forEach(n=>n.s=.45);
+P.forEach((p,i)=>{p.delay=.03+i*.03;p.hold=hub});
+UN.forEach((n,i)=>{n.delay=.09+i*.03;n.hold=n.par});
+kick();
+initLenis();
+if(window.__DEBUG)window.__web={K,S,get QL(){return QL}};
+const dl=fromHash();if(dl)setTimeout(()=>go(dl),RM?0:650);
+
+}catch(err){console.error(err);const a=document.getElementById('app');if(a)a.innerHTML='<p class="msg">The study web could not load. Reload the page to try again.</p>'}
+}
+</script>
+</body>
+</html>
